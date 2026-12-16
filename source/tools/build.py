@@ -3,9 +3,12 @@ R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+'/'
 OUT=os.path.join(R,'..')+'/'
 FONTS='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@500;600;700&family=Poppins:ital,wght@0,500;0,600;0,700;1,600;1,700&display=swap">'
 def uri(f): return 'data:image/webp;base64,'+base64.b64encode(open(R+'art/'+f,'rb').read()).decode()
-EL=['chandelier','drape','box','window','candelabra','mask','rose','quill','flourish','ribbon','masq','glasses']
-art={'chars':dict({k:uri(f'p-{k}-lit.webp') for k in ['A','B','C','D']},host=uri('p-host.webp')),
+EL=['candelabra','rose','quill','flourish','ribbon','masq','glasses','piano','banner']
+geo=json.load(open(R+'art/geo.json'))
+art={'chars':{k:uri(f'p-{k}-lit.webp') for k in ['A','B','C','D']},
      'dancers':{'balletman':uri('d-balletman.webp'),'ballerina':uri('p-ballerina-lit.webp'),'couple':uri('d-couple.webp'),'flapper':uri('d-flapper.webp')},
+     'intro':{'full':uri('intro-full.webp'),'empty':uri('intro-empty.webp'),'host':uri('host-poster.webp')},
+     'stage':uri('stage-bg.webp'),'velvet':uri('velvet.webp'),'geo':geo,
      'el':{k:uri(f'e-{k}.webp') for k in EL}}
 js=open(R+'src/app.js').read().replace('/*ART*/null',json.dumps(art)).replace('  /*CONTENT*/\n',open(R+'src/content.js').read())
 css=open(R+'src/bundle.css').read(); t=json.load(open(R+'src/tokens.json'))
