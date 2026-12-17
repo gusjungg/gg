@@ -120,7 +120,7 @@
     return '<div class="op-intro-text">' +
       '<p class="op-w-kicker">ยินดีต้อนรับสู่</p>' +
       '<h1 class="op-w-title">CCD Case Competition <em>2027</em></h1>' +
-      '<p class="op-w-sub">คืนนี้ม่านกำลังจะเปิด มาดูกันว่าในทีมแข่งเคส คุณคือสมาชิกแบบไหน?</p>' +
+      '<p class="op-w-sub">คืนนี้ม่านกำลังจะเปิด มาดูกันว่าในทีมแข่งเคส <span class="op-nw">คุณคือสมาชิกแบบไหน?</span></p>' +
       '<button type="button" class="op-btn op-btn-primary op-cta" data-act="start">เปิดม่าน · เริ่มการแสดง</button>' +
       '</div>';
   }
