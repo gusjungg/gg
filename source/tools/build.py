@@ -6,7 +6,7 @@ def uri(f): return 'data:image/webp;base64,'+base64.b64encode(open(R+'art/'+f,'r
 V='v2/'
 art={'chars':{k:uri(V+f'char-{k}.webp') for k in 'ABCD'},
      'tickets':{k:uri(V+f'ticket-{k}.webp') for k in 'ABCD'},
-     'dancers':{'ballerina':uri(V+'ballerina.webp'),'pianist':uri(V+'pianist.webp')},
+     'dancers':{'ballerina':uri(V+'ballerina.webp'),'pianist':uri(V+'pianist.webp'),'couple':uri(V+'couple.webp')},
      'stage':{'open':uri(V+'stage-open.webp'),'curtainL':uri(V+'curtain-l.webp'),'curtainR':uri(V+'curtain-r.webp'),'frame':uri(V+'frame.webp')},
      # the little stage from the host artwork; the host stands in its pool of light (percent of the stage box)
      'mini':{'src':uri(V+'mini-stage.webp'),'w':856,'h':898,'hx':21.96,'hy':25.95,'hw':55.96},

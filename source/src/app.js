@@ -10,7 +10,7 @@
   // the stage artwork is 1672 × 941; its floor runs from y≈745 to the gold edge at y≈828
   var SW = 1672, SH = 941;
   // the dancers stand at 85% of their size in the artwork, at the same spots, so the act fits between them
-  var BAL = { x: 78, y: 487, w: 268, h: 332 }, PIA = { x: 1191, y: 505, w: 342, h: 291 };
+  var BAL = { x: 78, y: 487, w: 268, h: 332 }, PIA = { x: 1191, y: 505, w: 342, h: 291 }, COU = { x: 681, y: 473, w: 266, h: 332 };
   var STAR = { x: 814, y: 803, h: 520 };          // the member stands in the pool of light
   var CUR = { w: 837, h: 800 };                     // each half of the front curtain
 
@@ -103,6 +103,7 @@
       '<img class="op-layer op-frame" src="' + ART.stage.frame + '" alt="" aria-hidden="true">' +
       '<span class="op-twinkle t1" aria-hidden="true"></span><span class="op-twinkle t2" aria-hidden="true"></span>' +
       '<div class="op-dancer op-bal" style="' + box(BAL) + '"><div class="op-mv"><img src="' + ART.dancers.ballerina + '" alt="นักบัลเลต์กำลังร่ายรำ"></div></div>' +
+      '<div class="op-dancer op-cou" style="' + box(COU) + '"><div class="op-mv"><img src="' + ART.dancers.couple + '" alt="คู่เต้นรำกำลังหมุนตัวกลางเวที"></div></div>' +
       '<div class="op-dancer op-pia" style="' + box(PIA) + '"><div class="op-mv"><img src="' + ART.dancers.pianist + '" alt="นักเปียโนกำลังบรรเลง"></div><span class="op-notes" aria-hidden="true"></span></div>' +
       '<div class="op-searcher" aria-hidden="true"></div><div class="op-fall" aria-hidden="true"></div>' +
       '<div class="op-slot op-welcome"></div>' +
@@ -272,7 +273,7 @@
       show = root.querySelector('.op-show'), boxEl = root.querySelector('.op-box'), panel = root.querySelector('.op-panel'),
       actor = root.querySelector('.op-actor'), after = root.querySelector('.op-after'), modal = root.querySelector('.op-modal'),
       pop = root.querySelector('.op-pop'), toast = root.querySelector('.op-toast'), swoosh = root.querySelector('.op-swoosh'),
-      fall = root.querySelector('.op-fall'), bal = root.querySelector('.op-bal'), pia = root.querySelector('.op-pia'),
+      fall = root.querySelector('.op-fall'), bal = root.querySelector('.op-bal'), cou = root.querySelector('.op-cou'), pia = root.querySelector('.op-pia'),
       noteBox = root.querySelector('.op-notes');
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var T = function (ms) { return reduce ? Math.min(ms, 250) : ms; };
@@ -290,8 +291,9 @@
     function dance() {
       if (reduce) return;
       var m = ['pirouette', 'leap', 'bow'][st.i % 3];
-      bal.classList.remove('pirouette', 'leap', 'bow'); pia.classList.remove('burst'); void bal.offsetWidth;
-      bal.classList.add(m); pia.classList.add('burst');
+      var c = ['spin', 'twirl', 'dip'][st.i % 3];
+      bal.classList.remove('pirouette', 'leap', 'bow'); cou.classList.remove('spin', 'twirl', 'dip'); pia.classList.remove('burst'); void bal.offsetWidth;
+      bal.classList.add(m); cou.classList.add(c); pia.classList.add('burst');
       var b = document.createElement('span'); b.className = 'op-burst'; b.innerHTML = notes(6, true); noteBox.appendChild(b);
       later(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 3600);
     }

@@ -100,7 +100,7 @@
 .op-slot{position:absolute;z-index:11;display:flex;flex-direction:column;justify-content:center;min-height:0;pointer-events:none;opacity:0;transition:opacity .5s}
 .op-slot > *{pointer-events:auto}
 .op-welcome{left:46%;width:42%;top:13%;bottom:16%}
-.op-panel{left:30%;width:40%;top:11%;bottom:14.5%;container-type:inline-size}
+.op-panel{left:15%;width:70%;top:10%;bottom:49.5%;justify-content:flex-end;container-type:inline-size}
 .op-msg{left:20%;width:60%;bottom:1.5%;height:15%}
 .op-show:is([data-mode="welcome"]) .op-welcome{opacity:1}
 .op-show[data-mode="quiz"] .op-panel{opacity:1}
@@ -112,6 +112,14 @@
 .op-mv,.op-mv img{width:100%;height:100%;display:block}
 .op-bal .op-mv{transform-origin:55% 100%}
 .op-bal img{transform-origin:55% 100%;animation:op-bal-idle 3.6s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
+.op-cou .op-mv{transform-origin:50% 100%}
+.op-cou img{transform-origin:50% 100%;animation:op-cou-idle 6s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
+.op-cou::after{content:"";position:absolute;left:18%;right:18%;bottom:-1.5%;height:5%;border-radius:50%;background:rgba(20,18,54,.4);z-index:-1}
+.op-show[data-mode="quiz"] .op-cou{animation:op-cou-in 1.2s cubic-bezier(.3,.7,.4,1) .25s both}
+.op-show[data-mode="exit"] .op-cou{animation:op-cou-out .9s ease-in both}
+.op-cou.spin .op-mv{animation:op-cou-spin 1.4s cubic-bezier(.4,0,.3,1)}
+.op-cou.twirl .op-mv{animation:op-cou-twirl 1.4s cubic-bezier(.4,0,.3,1)}
+.op-cou.dip .op-mv{animation:op-cou-dip 1.4s ease-in-out}
 .op-pia img{transform-origin:60% 100%;animation:op-pia-idle 1.5s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
 .op-show[data-mode="quiz"] .op-dancer{opacity:1}
 .op-show[data-mode="quiz"] .op-bal{animation:op-bal-in 1.1s cubic-bezier(.3,.7,.4,1) both}
@@ -151,8 +159,8 @@
 .op-stars .now{fill:var(--crimson);animation:op-starpop 1.6s ease-in-out infinite}
 .op-count{font-size:13px;font-weight:700;color:var(--navy)}
 .op-story{margin:8px 0 10px}
-.op-setup,.op-q{margin:0;font-size:clamp(14.5px,1.35vw,18px);line-height:1.6;color:var(--navy)}
-.op-q{font-weight:700;margin-top:2px}
+.op-setup,.op-q{margin:0;font-size:clamp(14.5px,1.25vw,17px);line-height:1.55;color:var(--navy)}
+.op-q{font-weight:700;margin-top:4px;font-size:clamp(19px,1.85vw,27px);line-height:1.35;color:var(--wine)}
 .op-opts{display:grid;grid-template-columns:1fr;gap:8px}
 .op-opt{appearance:none;display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:9px 12px;border-radius:12px;background:#fff;border:2px solid rgba(184,147,80,.45);color:var(--navy);font:inherit;font-size:15px;line-height:1.45;font-weight:500;cursor:pointer;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s;animation:op-optin .5s cubic-bezier(.2,.8,.2,1) calc(var(--i) * .07s + .12s) both}
 .op-opt:hover{border-color:var(--crimson);transform:translateY(-2px);box-shadow:0 6px 14px rgba(103,5,22,.14)}
@@ -282,6 +290,7 @@
   .op-panel{left:calc(50% - 50cqw + 8px);width:calc(100cqw - 16px);top:8px;bottom:34%;justify-content:center}
   .op-bal{left:calc(50% - 50cqw - 2px) !important;top:auto !important;bottom:13%;height:23% !important;width:calc(23cqh * 268 / 332) !important}
   .op-pia{left:calc(50% + 50cqw - 23cqh * 342 / 291 + 4px) !important;top:auto !important;bottom:15.4%;height:23% !important;width:calc(23cqh * 342 / 291) !important}
+  .op-cou{left:calc(50% - 23cqh * 266 / 332 / 2) !important;top:auto !important;bottom:12.5%;height:23% !important;width:calc(23cqh * 266 / 332) !important}
   .op-msg{left:calc(50% - 50cqw + 10px);width:calc(100cqw - 20px)}
   .op[data-view="result"] .op-msg{left:calc(50% - 50cqw + 10px);width:calc(100cqw - 20px);top:10px;bottom:auto}
   .op-searcher{width:min(60cqw, 36cqh)}
@@ -297,7 +306,8 @@
   .op-brand span{display:none}
   .op-ig{font-size:14px;padding:6px 12px}
   .op-qcard{padding:10px 12px 10px}
-  .op-setup,.op-q{font-size:15px;line-height:1.55}
+  .op-setup{font-size:14.5px;line-height:1.5}
+  .op-q{font-size:18.5px;line-height:1.35}
   .op-opt{font-size:14.5px;padding:8px 10px}
   .op-seat{width:24px;height:24px;font-size:13px}
   .op-term{display:none}
@@ -332,6 +342,12 @@
 @keyframes op-pia-in{from{opacity:0;transform:translateY(8%)}to{opacity:1;transform:none}}
 @keyframes op-bal-out{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(-120%,-16%) rotate(-16deg)}}
 @keyframes op-pia-out{from{opacity:1;transform:none}to{opacity:0;transform:translateX(26%)}}
+@keyframes op-cou-idle{0%,100%{transform:perspective(700px) rotate(-2deg)}20%{transform:perspective(700px) rotate(2deg) translateY(-1.5%)}40%{transform:perspective(700px) rotate(-1deg)}55%{transform:perspective(700px) rotateY(0)}75%{transform:perspective(700px) rotateY(360deg) translateY(-3%)}88%{transform:perspective(700px) rotateY(360deg) rotate(2deg)}}
+@keyframes op-cou-in{0%{opacity:0;transform:perspective(700px) rotateY(-540deg) scale(.6)}100%{opacity:1;transform:none}}
+@keyframes op-cou-out{0%{opacity:1;transform:none}100%{opacity:0;transform:perspective(700px) rotateY(540deg) scale(.5)}}
+@keyframes op-cou-spin{0%{transform:perspective(700px) rotateY(0)}100%{transform:perspective(700px) rotateY(720deg)}}
+@keyframes op-cou-twirl{0%{transform:perspective(700px) rotateY(0) translateY(0)}40%{transform:perspective(700px) rotateY(360deg) translateY(-10%)}70%{transform:perspective(700px) rotateY(540deg) translateY(-2%)}100%{transform:perspective(700px) rotateY(720deg) translateY(0)}}
+@keyframes op-cou-dip{0%,100%{transform:none}35%,60%{transform:rotate(-12deg) translateY(4%)}80%{transform:rotate(4deg)}}
 @keyframes op-pirouette{0%{transform:perspective(600px) rotateY(0) translateY(0)}50%{transform:perspective(600px) rotateY(360deg) translateY(-8%)}100%{transform:perspective(600px) rotateY(720deg) translateY(0)}}
 @keyframes op-leap{0%{transform:translate(0,0) rotate(0)}40%{transform:translate(40%,-22%) rotate(6deg)}70%{transform:translate(70%,-4%) rotate(2deg)}100%{transform:translate(0,0) rotate(0)}}
 @keyframes op-balbow{0%,100%{transform:none}30%,60%{transform:rotate(-8deg) translateY(4%) scaleY(.95)}}
@@ -365,3 +381,10 @@
 .op-nw{white-space:nowrap}
 @container opbox (min-aspect-ratio:3/5) and (max-aspect-ratio:6/5){ .op-panel{bottom:24%} }
 .tk-card .tk-note{margin-top:12px}
+
+/* tall phones: three performers share the floor, so they stand a little smaller and the piano peeks in from the wing */
+@container opbox (max-aspect-ratio:3/5){
+  .op-bal{height:20% !important;width:calc(20cqh * 268 / 332) !important;left:calc(50% - 50cqw - 6px) !important}
+  .op-cou{height:20% !important;width:calc(20cqh * 266 / 332) !important;left:calc(50% - 20cqh * 266 / 332 / 2 + 6px) !important;bottom:12.5%}
+  .op-pia{height:20% !important;width:calc(20cqh * 342 / 291) !important;left:calc(50% + 50cqw - 20cqh * 342 / 291 * .8) !important}
+}
