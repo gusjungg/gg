@@ -10,6 +10,7 @@
   // Result counter (optional, free, no cookies): make a GoatCounter site at goatcounter.com and put its code here,
   // e.g. 'ccd2027' for ccd2027.goatcounter.com. Left empty, nothing is counted and nothing is loaded.
   var COUNTER = 'gusjung';
+  var REPLAY_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
   // the stage artwork is 1672 × 941; its floor runs from y≈745 to the gold edge at y≈828
   var SW = 1672, SH = 941;
   // the dancers stand at 85% of their size in the artwork, at the same spots, so the act fits between them
@@ -136,7 +137,7 @@
     return '<article class="op-qcard ' + (dir < 0 ? 'op-in-back' : 'op-in') + '">' +
       '<div class="op-qhead"><span class="op-act">Act ' + ROMAN[i] + '</span><span class="op-scene-chip">' + q.scene + '</span>' +
       '<span class="op-progress"><span class="op-stars" aria-hidden="true">' + stars + '</span><span class="op-count">' + (i + 1) + '/10</span></span></div>' +
-      '<div class="op-story"><p class="op-setup">' + q.setup + '</p><h2 class="op-q" id="op-q">' + esc(q.q) + '</h2></div>' +
+      '<div class="op-story"><p class="op-setup">' + (q.role ? '<span class="op-role">บทของคุณ · ' + esc(q.role) + '</span> ' : '') + q.setup + '</p><h2 class="op-q" id="op-q">' + esc(q.q) + '</h2></div>' +
       '<div class="op-opts" role="group" aria-labelledby="op-q">' + q.opts.map(function (o, j) {
         return '<button type="button" class="op-opt" style="--i:' + j + '" aria-pressed="' + (sel === o[0]) + '" data-act="pick" data-v="' + o[0] + '"><span class="op-seat">' + (j + 1) + '</span><span>' + esc(o[1]) + '</span></button>';
       }).join('') + '</div>' +
@@ -155,6 +156,7 @@
     var t = TYPES[res.key];
     return '<div class="op-reveal"><div class="op-plaque"><p>บทของคุณคืนนี้</p><h2>' + t.en + '</h2><span>' + t.th + ' · “' + t.persona + '”</span></div>' +
       '<div class="op-reveal-btns"><button type="button" class="op-btn op-btn-primary op-seeticket op-glow" data-act="ticket">ดูตั๋วของฉัน</button>' +
+      '<button type="button" class="op-btn op-btn-replay" data-act="restart">' + REPLAY_ICON + ' เล่นอีกครั้ง</button>' +
       '<button type="button" class="op-btn op-btn-ghost-light" data-act="cast">ดูตัวละครอื่น ↓</button></div></div>';
   }
 
@@ -167,7 +169,7 @@
         '<button type="button" class="op-btn op-btn-primary" data-act="save">บันทึกเป็นรูป PNG</button>' +
         (navigator.share ? '<button type="button" class="op-btn op-btn-light" data-act="share">แชร์</button>' : '<button type="button" class="op-btn op-btn-light" data-act="copy">คัดลอกลิงก์</button>') +
         '<a class="op-btn op-btn-gold" href="' + IG + '" target="_blank" rel="noopener">' + IG_ICON + ' @cu.case.discovery</a>' +
-        '<button type="button" class="op-btn op-btn-ghost-light" data-act="restart">เล่นอีกครั้ง</button></div>' +
+        '<button type="button" class="op-btn op-btn-replay" data-act="restart">' + REPLAY_ICON + ' เล่นอีกครั้ง</button></div>' +
         '<div class="op-saved" hidden></div>' : '<div class="op-actions"><button type="button" class="op-btn op-btn-light" data-act="close">กลับ</button></div>') +
       '</div>';
   }
@@ -207,11 +209,12 @@
   function loadImg(src) { return new Promise(function (ok, no) { var img = new Image(); img.onload = function () { ok(img); }; img.onerror = no; img.src = src; }); }
   function fitFont(g, text, font, size, maxW) { while (size > 18) { g.font = font.replace('{s}', size); if (g.measureText(text).width <= maxW) break; size -= 2; } }
   function wrapThai(g, text, x, y, maxW, lh) {
-    // Thai has no spaces between words, so break where the line runs out
+    // Thai has no spaces between words: break between words where the browser can find them, else between letters
+    var parts = window.Intl && Intl.Segmenter ? Array.from(new Intl.Segmenter('th', { granularity: 'word' }).segment(text), function (p) { return p.segment; }) : text.match(/.[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]*/g) || [];
     var line = '', out = y;
-    text.split('').forEach(function (ch) {
-      var test = line + ch;
-      if (g.measureText(test).width > maxW && line) { g.fillText(line, x, out); out += lh; line = ch.trim() ? ch : ''; } else line = test;
+    parts.forEach(function (w) {
+      var test = line + w;
+      if (g.measureText(test).width > maxW && line.trim()) { g.fillText(line, x, out); out += lh; line = w.trim() ? w : ''; } else line = test;
     });
     if (line) g.fillText(line, x, out);
     return out;
@@ -236,36 +239,49 @@
       g.textAlign = 'center'; g.fillStyle = C.g2; g.font = 'italic 700 46px ' + PO; g.fillText('CCD Case Competition 2027', W / 2, 92);
       g.fillStyle = C.g4; g.font = '600 40px ' + TH; g.fillText('บทของฉันในทีมแข่งเคสคือ…', W / 2, 150);
       // the stage, cropped around the pool of light, with the member in it
-      var cx0 = 286, cw0 = 1100, k = W / cw0, top = 190, sh = SH * k;
+      var cx0 = 286, cw0 = 1100, k = W / cw0, top = 180, srcH = 846, sh = srcH * k;   // trim the back rows of seats to make room for the text
       g.save(); rrect(g, 0, top, W, sh, 0); g.clip();
-      g.drawImage(im[0], cx0, 0, cw0, SH, 0, top, W, sh);
+      g.drawImage(im[0], cx0, 0, cw0, srcH, 0, top, W, sh);
       var X = function (x) { return (x - cx0) * k; }, Y = function (y) { return top + y * k; };
       var ch = STAR.h * k, cw = ch * im[2].width / im[2].height, fx = X(STAR.x), fy = Y(STAR.y);
       g.fillStyle = 'rgba(20,18,54,.45)'; g.beginPath(); g.ellipse(fx, fy - 4, Math.min(cw * 0.45, 150), 16, 0, 0, 7); g.fill();
       g.drawImage(im[2], fx - cw / 2, fy - ch, cw, ch);
-      g.drawImage(im[1], cx0, 0, cw0, SH, 0, top, W, sh);
+      g.drawImage(im[1], cx0, 0, cw0, srcH, 0, top, W, sh);
       g.restore();
       // petals
-      [[90, 1080, 70, -20], [960, 260, 60, 30], [1010, 1150, 46, 60], [40, 300, 40, 10]].forEach(function (p, j) {
+      [[90, 1020, 70, -20], [960, 260, 60, 30], [1010, 1090, 46, 60], [40, 300, 40, 10]].forEach(function (p, j) {
         var pi = im[4 + (j % 3)]; g.save(); g.translate(p[0], p[1]); g.rotate(p[3] * Math.PI / 180); g.drawImage(pi, -p[2] / 2, -p[2] * pi.height / pi.width / 2, p[2], p[2] * pi.height / pi.width); g.restore();
       });
       // the member's own ticket, beside their name
-      var ty = top + sh + 36, tH = 640, tW = tH * im[3].width / im[3].height, tx = 60;
+      var ty = top + sh + 26, tH = 540, tW = tH * im[3].width / im[3].height, tx = 64;
       g.save(); g.translate(tx + tW / 2, ty + tH / 2); g.rotate(-3 * Math.PI / 180); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 30; g.shadowOffsetY = 12;
       g.drawImage(im[3], -tW / 2, -tH / 2, tW, tH); g.restore();
-      var bx = tx + tW + 50, bw = W - bx - 50, y = ty + 50;
+      var bx = tx + tW + 46, bw = W - bx - 56, y = ty + 34;
       g.textAlign = 'left'; g.fillStyle = C.g2; g.font = '600 26px ' + PO; g.fillText(t.persona.toUpperCase(), bx, y);
-      y += 66; g.fillStyle = C.g4; fitFont(g, t.en, '700 {s}px ' + PO, 52, bw); g.fillText(t.en, bx, y);
-      y += 64; g.font = '700 46px ' + TH; g.fillText(t.th, bx, y);
-      y += 52; g.fillStyle = C.g3; g.font = '500 30px ' + TH; y = wrapThai(g, t.nick, bx, y, bw, 40);
-      y += 54; g.fillStyle = C.g4; g.font = '500 28px ' + TH; y = wrapThai(g, '“' + t.quote + '”', bx, y, bw, 40);
+      y += 62; g.fillStyle = C.g4; fitFont(g, t.en, '700 {s}px ' + PO, 52, bw); g.fillText(t.en, bx, y);
+      y += 60; g.font = '700 46px ' + TH; g.fillText(t.th, bx, y);
+      y += 48; g.fillStyle = C.g3; g.font = '500 30px ' + TH; y = wrapThai(g, t.nick, bx, y, bw, 40);
+      y += 50; g.fillStyle = C.g4; g.font = '500 28px ' + TH; y = wrapThai(g, '“' + t.quote + '”', bx, y, bw, 38);
       y += 50; g.font = '600 24px ' + PO;
       t.skills.slice(0, 4).forEach(function (s) {
         var w = g.measureText(s).width + 36;
         rrect(g, bx, y - 30, Math.min(w, bw), 44, 22); g.fillStyle = 'rgba(227,181,127,.16)'; g.fill(); g.strokeStyle = C.g1; g.lineWidth = 2; g.stroke();
-        g.fillStyle = C.g4; g.fillText(s, bx + 18, y); y += 58;
+        g.fillStyle = C.g4; g.fillText(s, bx + 18, y); y += 56;
       });
-      g.textAlign = 'center'; g.fillStyle = C.g2; g.font = '500 32px ' + TH; g.fillText('มาดูกันว่าคุณเป็นสายไหน · IG @cu.case.discovery', W / 2, H - 56);
+      // their part in the opera, on a card across the page
+      var ox = 56, ow = W - 112, oy = Math.max(ty + tH, y - 20) + 26, pad = 28;
+      g.font = '500 30px ' + TH;
+      var probe = document.createElement('canvas').getContext('2d'); probe.font = g.font;
+      var lines = wrapThai(probe, t.opera, 0, 0, ow - pad * 2, 1) + 1;            // count the lines before drawing the card
+      var oh = pad + 34 + 14 + lines * 42 + pad - 14;
+      rrect(g, ox, oy, ow, oh, 22); g.fillStyle = 'rgba(255,246,224,.07)'; g.fill(); g.strokeStyle = 'rgba(227,181,127,.55)'; g.lineWidth = 2; g.stroke();
+      var dx = ox + pad + 9, dy = oy + pad + 16;
+      g.fillStyle = C.g2; g.beginPath(); g.moveTo(dx, dy - 10); g.lineTo(dx + 9, dy); g.lineTo(dx, dy + 10); g.lineTo(dx - 9, dy); g.closePath(); g.fill();
+      g.font = '700 28px ' + TH; g.fillText('บทในโรงละคร', ox + pad + 30, oy + pad + 26);
+      g.fillStyle = C.g4; g.font = '500 30px ' + TH; wrapThai(g, t.opera, ox + pad, oy + pad + 34 + 14 + 30, ow - pad * 2, 42);
+      // footer, sized to always fit inside the picture
+      g.textAlign = 'center'; g.fillStyle = C.g2; fitFont(g, 'มาดูกันว่าคุณเป็นสายไหน · IG @cu.case.discovery', '500 {s}px ' + TH, 32, W - 120);
+      g.fillText('มาดูกันว่าคุณเป็นสายไหน · IG @cu.case.discovery', W / 2, H - 50);
       return new Promise(function (ok, no) { cv.toBlob(function (b) { b ? ok(b) : no(new Error('blob')); }, 'image/png'); });
     });
   }
@@ -273,7 +289,7 @@
   /* ---------- soft piano waltz, made in the browser (off until someone taps ♪) ---------- */
   function createMusic() {
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
-    var ctx = null, out, wet, timer = null, next = 0, step = 0, on = false, BEAT = 0.62;
+    var ctx = null, out, wet, fx, nbuf, timer = null, cueT = null, next = 0, step = 0, on = false, BEAT = 0.62;
     // eight bars in F: chord voicing, bass root, and a melody note on each of the three beats
     var BARS = [
       [[57, 60, 65], 41, [72, 77, 81]], [[57, 62, 65], 38, [81, 79, 77]], [[58, 62, 65], 46, [74, 77, 82]], [[55, 60, 64], 48, [79, 76, 72]],
@@ -285,6 +301,49 @@
       var len = Math.floor(ctx.sampleRate * 2.2), ir = ctx.createBuffer(2, len, ctx.sampleRate);
       for (var c = 0; c < 2; c++) { var d = ir.getChannelData(c); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
       var rev = ctx.createConvolver(); rev.buffer = ir; wet = ctx.createGain(); wet.gain.value = 0.32; wet.connect(rev); rev.connect(lp);
+      fx = ctx.createGain(); fx.gain.value = 0.38; fx.connect(ctx.destination);   // drums and brass skip the soft piano filter
+      nbuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+      var nd = nbuf.getChannelData(0); for (var j = 0; j < nd.length; j++) nd[j] = Math.random() * 2 - 1;
+    }
+    // a burst of noise: snare taps and the cymbal
+    function noise(t, vol, dur, type, freq) {
+      var src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      src.buffer = nbuf; f.type = type; f.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      src.connect(f); f.connect(g); g.connect(fx); g.connect(wet); src.start(t, Math.random() * 0.5); src.stop(t + dur + 0.05);
+    }
+    // the timpani: a low drum that drops in pitch
+    function boom(t, vol, dur) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(96, t); o.frequency.exponentialRampToValueAtTime(52, t + 0.4);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(fx); g.connect(wet); o.start(t); o.stop(t + dur + 0.05);
+    }
+    // a brass note for the fanfare
+    function horn(m, t, dur, vol) {
+      [0, 4].forEach(function (cents) {
+        var o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+        o.type = 'sawtooth'; o.frequency.value = hz(m); o.detune.value = cents;
+        f.type = 'lowpass'; f.frequency.setValueAtTime(500, t); f.frequency.exponentialRampToValueAtTime(2400, t + 0.08); f.frequency.exponentialRampToValueAtTime(1100, t + dur);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.04); g.gain.setValueAtTime(vol, t + dur * 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(f); f.connect(g); g.connect(fx); g.connect(wet); o.start(t); o.stop(t + dur + 0.05);
+      });
+    }
+    // the reveal: the waltz rests, a snare roll builds, then cymbal, timpani and a ta-da on the brass; the waltz comes back after
+    function cue(rollAt, hitAt, backAt) {
+      if (!on || !ctx || ctx.state !== 'running') return;
+      clearInterval(timer); timer = null; clearTimeout(cueT);
+      var t0 = ctx.currentTime, a = t0 + rollAt, b = t0 + hitAt;
+      for (var t = a; t < b - 0.02; t += 0.045) {
+        var p = (t - a) / (b - a);
+        noise(t + (Math.random() - 0.5) * 0.006, 0.03 + 0.42 * p * p, 0.07 + 0.05 * p, 'highpass', 1400);
+        if (p > 0.55 && Math.random() < 0.25) boom(t, 0.08 + 0.2 * p, 0.35);
+      }
+      noise(b, 0.75, 2.8, 'highpass', 5200); noise(b, 0.35, 1.1, 'bandpass', 1800);
+      boom(b, 0.85, 1.8);
+      horn(72, b - 0.26, 0.12, 0.13); horn(72, b - 0.13, 0.12, 0.13);
+      [65, 69, 72, 77].forEach(function (m) { horn(m, b, 1.9, 0.09); });
+      cueT = setTimeout(function () { cueT = null; if (on && !timer) start(); }, backAt * 1000);
     }
     function key(m, t, dur, vol) {
       [[1, 'sine', 1], [2, 'triangle', 0.22], [3, 'sine', 0.06]].forEach(function (p) {
@@ -308,14 +367,14 @@
       ctx.resume(); on = true; next = ctx.currentTime + 0.12;
       if (!timer) timer = setInterval(tick, 120); tick();
     }
-    function stop() { on = false; if (timer) { clearInterval(timer); timer = null; } if (ctx) ctx.suspend(); }
+    function stop() { on = false; clearTimeout(cueT); cueT = null; if (timer) { clearInterval(timer); timer = null; } if (ctx) ctx.suspend(); }
     // browsers keep sound silent until the visitor taps or clicks; this wakes it on that first touch
     function unlock() { if (on && ctx && ctx.state !== 'running') { ctx.resume(); next = ctx.currentTime + 0.12; } }
     document.addEventListener('visibilitychange', function () {
       if (!ctx || !on) return;
       if (document.hidden) { clearInterval(timer); timer = null; ctx.suspend(); } else start();
     });
-    return { toggle: function () { if (on) stop(); else start(); return on; }, start: start, unlock: unlock, isOn: function () { return on; } };
+    return { toggle: function () { if (on) stop(); else start(); return on; }, start: start, unlock: unlock, cue: cue, isOn: function () { return on; } };
   }
 
   /* ---------- the counter (only when COUNTER is set) ---------- */
@@ -388,15 +447,27 @@
     }
     function showQ(dir) {
       panel.innerHTML = questionHTML(st.i, st.answers[st.i], dir || 1);
-      panel.scrollTop = 0;
+      panel.scrollTop = 0; fitCard();
       var b = panel.querySelector('.op-opt'); if (b) b.focus({ preventScroll: true });
     }
+    // when a question is too tall for the screen, tighten the spacing, then the type, a step at a time
+    function fitCard() {
+      var c = panel.querySelector('.op-qcard'); if (!c) return;
+      c.classList.remove('fit1', 'fit2', 'fit3');
+      ['fit1', 'fit2', 'fit3'].some(function (f) {
+        if (c.scrollHeight <= c.clientHeight + 1) return true;
+        c.classList.add(f); return false;
+      });
+    }
+    window.addEventListener('resize', fitCard);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCard);
     function next() {
       if (st.i === 4) halfway();
       if (st.i < 9) { st.i++; showQ(1); dance(); } else submit();
     }
     function submit() {
       st.res = analyze(st.answers); st.blob = null; track('result-' + st.res.key);
+      if (music) music.cue(3.3, 7.75, 11.6);                        // drumroll while the spotlight searches, crash as the curtain opens
       mode('exit');                                                // the act and the dancers leave the stage
       later(function () { mode('search'); panel.innerHTML = ''; msg.innerHTML = loadingHTML(); }, 900); // the curtain closes; a round spotlight searches it
       later(function () { mode('found'); }, 6300);                 // …and settles at centre stage

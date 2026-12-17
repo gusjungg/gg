@@ -149,8 +149,6 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
 .op-show[data-mode="quiz"] .op-cou{animation:op-cou-in 1s ease-out .2s both}
 .op-show[data-mode="exit"] .op-cou{animation:op-cou-out .9s ease-in both}
 .op-cou.spin .op-mv{animation:op-cou-spin 2.8s}
-.op-cou::before{content:"";position:absolute;z-index:2;left:50%;top:42%;width:80%;aspect-ratio:1;opacity:0;pointer-events:none;background:radial-gradient(circle,#fff6d8 0 7%,rgba(255,226,150,.85) 13%,rgba(255,214,120,.35) 30%,transparent 55%),conic-gradient(from 0deg,transparent 0 30deg,rgba(255,236,190,.95) 45deg,transparent 60deg 120deg,rgba(255,236,190,.95) 135deg,transparent 150deg 210deg,rgba(255,236,190,.95) 225deg,transparent 240deg 300deg,rgba(255,236,190,.95) 315deg,transparent 330deg);border-radius:50%;mix-blend-mode:screen;transform:translate(-50%,-50%)}
-.op-cou.spin::before{animation:op-cou-flash 2.8s linear}
 .op-cou.twirl .op-mv{animation:op-cou-step 2.6s ease-in-out}
 .op-cou.dip .op-mv{transform-origin:40% 100%;animation:op-cou-dip 2.8s cubic-bezier(.45,0,.3,1)}
 .op-pia img{transform-origin:60% 100%;animation:op-pia-idle 1.5s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
@@ -193,6 +191,7 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
 .op-count{font-size:13px;font-weight:700;color:var(--navy)}
 .op-story{margin:8px 0 10px}
 .op-setup,.op-q{margin:0;font-size:clamp(14.5px,1.25vw,17px);line-height:1.55;color:var(--navy)}
+.op-role{display:inline-block;vertical-align:1px;margin-right:4px;padding:1px 10px;border-radius:var(--radius-pill);background:var(--navy);color:#FFD866;font-size:.86em;font-weight:700;line-height:1.6;white-space:nowrap}
 .op-q{font-weight:700;margin-top:4px;font-size:clamp(19px,1.85vw,27px);line-height:1.35;color:var(--wine)}
 .op-opts{display:grid;grid-template-columns:1fr;gap:8px}
 .op-opt{appearance:none;display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:9px 12px;border-radius:12px;background:#fff;border:2px solid rgba(184,147,80,.45);color:var(--navy);font:inherit;font-size:15px;line-height:1.45;font-weight:500;cursor:pointer;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s;animation:op-optin .5s cubic-bezier(.2,.8,.2,1) calc(var(--i) * .07s + .12s) both}
@@ -201,6 +200,21 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
 .op-seat{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--crimson);color:var(--cream);font-weight:700;font-size:14px;line-height:1}
 .op-opt[aria-pressed="true"] .op-seat{background:var(--gold);color:var(--midnight)}
 .op-qfoot{display:flex;align-items:center;gap:8px 14px;margin-top:10px;flex-wrap:wrap}
+/* steps the quiz uses when a question is too tall for the screen (set from app.js) */
+.op-qcard.fit1 .op-story{margin:4px 0 6px}
+.op-qcard.fit1 .op-setup{line-height:1.4}
+.op-qcard.fit1 .op-q{margin-top:2px;line-height:1.25}
+.op-qcard.fit1 .op-opts{gap:5px}
+.op-qcard.fit1 .op-opt{padding-top:5px;padding-bottom:5px;line-height:1.3}
+.op-qcard.fit1 .op-qfoot{margin-top:6px}
+.op-qcard.fit1 .op-nav .op-btn{padding-top:6px;padding-bottom:6px}
+.op-qcard.fit2 .op-setup{font-size:12.5px}
+.op-qcard.fit2 .op-q{font-size:15.5px}
+.op-qcard.fit2 .op-opt{font-size:12.5px}
+.op-qcard.fit2 .op-term{display:none}
+.op-qcard.fit3 .op-setup{font-size:11.5px}
+.op-qcard.fit3 .op-q{font-size:14.5px}
+.op-qcard.fit3 .op-opt{font-size:11.5px;padding-top:3px;padding-bottom:3px}
 .op-term{flex:1 1 260px;margin:0;font-size:12.5px;line-height:1.5;color:#4b4672}
 .op-term b{color:var(--wine)}
 .op-nav{display:flex;gap:8px;margin-left:auto}
@@ -219,6 +233,11 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
 .op-plaque h2{margin:0;font-size:clamp(26px,3.2vw,46px);line-height:1.1;font-style:italic;font-weight:700;background:linear-gradient(100deg,#FFC62E 20%,#fff3c4 45%,#FFD866 60%,#FFC62E 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:op-goldsheen 3.5s linear infinite,op-popin .8s cubic-bezier(.2,1.4,.4,1) both;filter:drop-shadow(0 3px 0 var(--wine))}
 .op-plaque span{display:block;margin-top:2px;font-size:16px;color:var(--cream)}
 .op-reveal-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.op-btn-replay{background:linear-gradient(180deg,#FFE27A,#FFC62E);color:var(--navy);font-weight:700;box-shadow:0 4px 0 #B8862B,0 0 0 2px rgba(255,255,255,.35) inset}
+.op-btn-replay svg{flex:none;transition:transform .4s}
+.op-btn-replay:hover{background:linear-gradient(180deg,#FFEB9C,#FFD24D);transform:translateY(-2px);box-shadow:0 6px 0 #B8862B}
+.op-btn-replay:hover svg{transform:rotate(-200deg)}
+.op-btn-replay:active{transform:translateY(3px);box-shadow:0 1px 0 #B8862B}
 
 /* halfway: one stream of petals sweeps across the screen in a single curve */
 .op-swoosh{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
@@ -378,8 +397,7 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
 @keyframes op-pia-out{from{opacity:1;transform:none}to{opacity:0;transform:translateX(26%)}}
 @keyframes op-cou-in{from{opacity:0;transform:translateY(6%)}to{opacity:1;transform:none}}
 @keyframes op-cou-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(6%)}}
-@keyframes op-cou-spin{27%,37%,63%,73%{opacity:1}31.5%,33%,67.5%,69%{opacity:0}0%{transform:perspective(900px) rotateY(0);animation-timing-function:ease-in}30%{transform:perspective(900px) rotateY(72deg);animation-timing-function:linear}34%{transform:perspective(900px) rotateY(108deg);animation-timing-function:ease-in-out}66%{transform:perspective(900px) rotateY(252deg);animation-timing-function:linear}70%{transform:perspective(900px) rotateY(288deg);animation-timing-function:ease-out}100%{transform:perspective(900px) rotateY(360deg)}}
-@keyframes op-cou-flash{0%,26%,40%,62%,76%,100%{opacity:0;transform:translate(-50%,-50%) scale(.5) rotate(0)}32%,68%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(45deg)}}
+@keyframes op-cou-spin{0%{transform:perspective(900px) rotateY(0);animation-timing-function:ease-in}30%{transform:perspective(900px) rotateY(72deg);animation-timing-function:linear}34%{transform:perspective(900px) rotateY(108deg);animation-timing-function:ease-in-out}66%{transform:perspective(900px) rotateY(252deg);animation-timing-function:linear}70%{transform:perspective(900px) rotateY(288deg);animation-timing-function:ease-out}100%{transform:perspective(900px) rotateY(360deg)}}
 @keyframes op-cou-step{0%,100%{transform:none}25%{transform:translateX(-9%) rotate(-3deg)}50%{transform:translateX(0) rotate(0)}75%{transform:translateX(9%) rotate(3deg)}}
 @keyframes op-cou-dip{0%,100%{transform:none}30%{transform:rotate(-16deg) translateY(3%)}62%{transform:rotate(-16deg) translateY(3%)}80%{transform:rotate(3deg)}}
 @keyframes op-pirouette{0%{transform:perspective(600px) rotateY(0) translateY(0)}50%{transform:perspective(600px) rotateY(360deg) translateY(-8%)}100%{transform:perspective(600px) rotateY(720deg) translateY(0)}}
@@ -493,6 +511,7 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
   // Result counter (optional, free, no cookies): make a GoatCounter site at goatcounter.com and put its code here,
   // e.g. 'ccd2027' for ccd2027.goatcounter.com. Left empty, nothing is counted and nothing is loaded.
   var COUNTER = 'gusjung';
+  var REPLAY_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
   // the stage artwork is 1672 × 941; its floor runs from y≈745 to the gold edge at y≈828
   var SW = 1672, SH = 941;
   // the dancers stand at 85% of their size in the artwork, at the same spots, so the act fits between them
@@ -542,45 +561,45 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
   // each option: [type, text]; order is mixed so position never gives the type away
   // each act is a moment in the life of our theatre; each answer is [type, text] in a mixed order
   var QUESTIONS = [
-    { scene: 'ม่านแรกของปัญหา', setup: 'โรงละครของเรากำลังเจอปัญหา ตั๋วการแสดงรอบใหม่ขายได้แค่ครึ่งโรง และผู้จัดการโรงละครหันมามองคุณ…',
-      q: 'สิ่งแรกที่คุณจะทำหรือมองหาคืออะไร?',
+    { scene: 'ม่านแรกของปัญหา', role: 'ทีมบริหารโรงละคร', setup: 'ตั๋วการแสดงรอบใหม่ขายได้แค่ครึ่งโรง เจ้าของโรงละครเลยเรียกคุณเข้าไปคุยเป็นคนแรก…',
+      q: 'ก่อนเสนอทางแก้ คุณจะเริ่มจากอะไร?',
       opts: [['C', 'ไล่ดูว่าช่วงนี้มีอะไรเปลี่ยนไปบ้าง ทั้งในโรงละครและเมืองรอบๆ'], ['D', 'ไปถามคนดูจริงๆ ว่าทำไมถึงไม่มาดู'], ['A', 'ดูว่าแต่ละรอบใช้เงินเท่าไหร่ และขาดทุนไปแล้วแค่ไหน'], ['B', 'คิดก่อนว่าอีกหนึ่งปี โรงละครนี้ควรเป็นที่แบบไหน']],
       term: ['Situation Analysis (SA)', 'การวิเคราะห์สถานการณ์ ดูว่าองค์กรยืนอยู่ตรงไหน ตลาดเป็นยังไง คู่แข่งคือใคร ก่อนจะเสนอทางแก้'] },
-    { scene: 'ซ้อมใหญ่ชุลมุน', setup: 'สองคืนก่อนเปิดการแสดง นักแสดงนำกับผู้กำกับเถียงกันเสียงดังกว่าวงออร์เคสตราว่าจะเปลี่ยนตอนจบดีไหม…',
-      q: 'คุณจะช่วยยุติการถกเถียงนี้อย่างไร?',
+    { scene: 'ซ้อมใหญ่ชุลมุน', role: 'ผู้ช่วยผู้กำกับ', setup: 'สองคืนก่อนเปิดแสดง นักแสดงนำกับผู้กำกับเถียงกันว่าจะเปลี่ยนตอนจบไหม แล้วหันมาให้คุณช่วยตัดสิน…',
+      q: 'คุณจะช่วยหาข้อสรุปอย่างไร?',
       opts: [['B', 'ชวนทุกคนกลับมาดูว่าตอนจบแบบไหนพาเรื่องไปถึงเป้าหมาย'], ['A', 'ถามว่าถ้าเปลี่ยนตอนนี้ ต้องเพิ่มเวลาซ้อมและค่าใช้จ่ายเท่าไหร่'], ['D', 'เปิดบทวิจารณ์ละครเรื่องคล้ายๆ กันให้ดูว่าคนดูชอบแบบไหน'], ['C', 'ฟังเหตุผลของทั้งสองฝั่งให้ครบ ก่อนสรุปว่าปัญหาจริงคืออะไร']],
       term: ['Problem Statement', 'ประโยคเดียวที่บอกว่าปัญหาจริงๆ ที่ต้องแก้คืออะไร ช่วยให้ทั้งทีมคุยเรื่องเดียวกัน'] },
-    { scene: 'ห้องแต่งตัวหลังเวที', setup: 'อีกยี่สิบนาทีจะถึงคิวขึ้นแสดง คุณนั่งอยู่หน้ากระจกในห้องแต่งตัวที่มีไฟล้อมรอบ…',
-      q: 'สิ่งที่คุณหยิบขึ้นมาทำระหว่างรอคือ…',
-      opts: [['D', 'อ่านสูจิบัตรและประวัติของละครเรื่องนี้จนจบ'], ['B', 'ร่างไอเดียว่าการแสดงรอบหน้าควรปรับอะไร'], ['C', 'สังเกตว่าหลังเวทีวันนี้มีอะไรติดขัด แล้วจดไว้'], ['A', 'เช็กว่าอุปกรณ์ประกอบฉากพอใช้ถึงรอบสุดท้ายไหม']],
+    { scene: 'ห้องแต่งตัวหลังเวที', role: 'นักแสดงในเรื่อง', setup: 'อีกยี่สิบนาทีจะถึงคิวขึ้นเวทีของคุณ แต่งตัวเสร็จแล้ว เหลือแค่นั่งรอหน้ากระจก…',
+      q: 'ระหว่างรอคิว คุณหยิบอะไรขึ้นมาทำ?',
+      opts: [['D', 'อ่านสูจิบัตรและประวัติของละครเรื่องนี้จนจบ'], ['B', 'ร่างไอเดียว่าการแสดงรอบหน้าควรปรับอะไร'], ['C', 'สังเกตว่าหลังเวทีวันนี้มีอะไรติดขัด แล้วจดไว้'], ['A', 'นับดูว่าชุดและของประกอบฉากจะพอใช้ถึงรอบสุดท้ายไหม หรือต้องซื้อเพิ่มเท่าไหร่']],
       term: ['Hypothesis-driven', 'ตั้งสมมติฐานก่อนว่าคำตอบน่าจะเป็นอะไร แล้วค่อยหาข้อมูลมาพิสูจน์ เร็วกว่าการขุดทุกอย่าง'] },
-    { scene: 'คืนก่อนรอบปฐมทัศน์', setup: 'ตีสอง โรงละครเงียบกริบ เหลือแค่ไฟดวงเดียวกลางเวที พรุ่งนี้คือรอบแรก…',
+    { scene: 'คืนก่อนรอบปฐมทัศน์', role: 'ทีมผู้สร้างละคร', setup: 'ตีสอง โรงละครเงียบกริบ พรุ่งนี้คือรอบแรกของละครที่คุณกับทีมช่วยกันสร้างขึ้นมา…',
       q: 'คืนนี้คุณยังไม่ยอมกลับบ้าน เพราะกำลัง…',
       opts: [['A', 'เช็กว่าถ้าคนดูมาน้อยกว่าที่คิด เรายังไปต่อได้ไหม'], ['C', 'ไล่ดูทุกจุดที่อาจพลาดระหว่างการแสดงพรุ่งนี้'], ['B', 'ขัดฉากเปิดให้คมที่สุด เพราะมันจะกำหนดทั้งเรื่อง'], ['D', 'หาข้อมูลว่าคนดูกลุ่มไหนจะมาพรุ่งนี้ และพวกเขาชอบอะไร']],
       term: ['Sensitivity Analysis', 'ลองเปลี่ยนสมมติฐานทีละตัว แล้วดูว่าผลลัพธ์ยังรอดไหม ช่วยให้แผนทนต่อเรื่องไม่คาดฝัน'] },
-    { scene: 'บทพูดประจำตัว', setup: 'นักแสดงทุกคนในคณะมีประโยคติดปากที่ทั้งโรงจำได้…',
+    { scene: 'บทพูดประจำตัว', role: 'สมาชิกในคณะ', setup: 'ทุกคนในคณะ ทั้งนักแสดงและทีมงาน มีประโยคติดปากที่คนอื่นจำได้ รวมทั้งคุณด้วย…',
       q: 'ประโยคที่คุณพูดบ่อยที่สุดในห้องซ้อมคือ…',
       opts: [['C', '"เดี๋ยวนะ ตอนนี้เกิดอะไรขึ้นบนเวทีกันแน่?"'], ['D', '"อันนี้มีที่มาไหม?"'], ['B', '"แล้วฉากสุดท้าย เราอยากให้คนดูรู้สึกอะไร?"'], ['A', '"ฉากนี้คุ้มกับเงินที่ลงไปไหมนะ?"']],
       term: ['So What?', 'คำถามที่บังคับให้ข้อมูลทุกชิ้นนำไปสู่ insight หรือข้อเสนอ ไม่ใช่แค่ข้อเท็จจริงลอยๆ'] },
-    { scene: 'แขกคนสำคัญหลังม่าน', setup: 'ม่านปิดลง ผู้สนับสนุนรายใหญ่เดินมาหลังเวที ขอคุยกับทีมงานก่อนตัดสินใจลงทุนการแสดงรอบหน้า…',
-      q: 'เขาถามคำถามที่ยากที่สุด คุณจะตอบอย่างไร?',
-      opts: [['B', 'เล่าว่าทำไมเราถึงเลือกทิศทางนี้ แทนทางอื่น'], ['D', 'ตอบด้วยข้อมูลและตัวอย่างจากโรงละครอื่น'], ['C', 'ชี้ให้เห็นว่าสิ่งที่เราแก้คือต้นเหตุจริงๆ ของปัญหา'], ['A', 'แสดงให้เห็นว่าเงินที่ลงทุนไปจะคืนทุนเมื่อไหร่']],
+    { scene: 'แขกคนสำคัญหลังม่าน', role: 'ตัวแทนของคณะ', setup: 'ผู้สนับสนุนรายใหญ่มาหลังเวที เขากำลังตัดสินใจว่าจะลงเงินกับรอบหน้าไหม และคุณได้รับมอบหมายให้คุยกับเขา…',
+      q: 'เขาถามว่า “ทำไมผมควรลงเงินกับพวกคุณ?” คุณจะตอบเน้นเรื่องไหน?',
+      opts: [['B', 'เล่าว่าทำไมเราถึงเลือกทิศทางนี้ แทนทางอื่น'], ['D', 'ข้อมูลและตัวอย่างจากโรงละครอื่นที่ทำแบบนี้แล้วได้ผล'], ['C', 'ชี้ให้เห็นว่าสิ่งที่เราแก้คือต้นเหตุจริงๆ ของปัญหา'], ['A', 'แสดงให้เห็นว่าเงินที่เขาลงจะคืนทุนเมื่อไหร่']],
       term: ['Appendix', 'สไลด์สำรองท้ายเด็ค ไม่ได้โชว์ตอนพรีเซนต์ แต่ช่วยชีวิตตอนเจอคำถามเชิงลึก'] },
-    { scene: 'คณะละครเร่', setup: 'คณะของเราได้รับเชิญให้ออกเดินทางไปแสดงต่างเมืองตลอดหนึ่งเดือน…',
-      q: 'ในการเดินทางครั้งนี้ คุณรับหน้าที่…',
+    { scene: 'คณะละครเร่', role: 'สมาชิกในคณะ', setup: 'คณะของคุณจะออกเดินทางไปแสดงต่างเมืองหนึ่งเดือน ทุกคนต้องแบ่งหน้าที่กันดูแล…',
+      q: 'คุณขออาสารับหน้าที่ไหน?',
       opts: [['A', 'ดูแลเสบียงและงบเดินทางให้พอตลอดทาง'], ['B', 'เลือกเส้นทางและเมืองที่จะไปแสดง'], ['D', 'ศึกษาว่าคนดูแต่ละเมืองชอบละครแบบไหน'], ['C', 'คอยดูสภาพอากาศ สภาพถนน และอุปสรรคที่อาจเจอข้างหน้า']],
       term: ['Workstream', 'การแบ่งงานในทีมเป็นสายๆ ให้แต่ละคนรับผิดชอบชัดเจน แล้วนำมาต่อกันเป็นเรื่องเดียว'] },
-    { scene: 'เสียงปรบมือ', setup: 'ม่านปิดลงพร้อมเสียงปรบมือดังกึกก้อง ทั้งคณะออกมาโค้งคำนับ…',
-      q: 'สิ่งที่คุณภูมิใจที่สุดในคืนนี้คือ…',
+    { scene: 'เสียงปรบมือ', role: 'สมาชิกในคณะ', setup: 'ละครที่ทุกคนเตรียมกันมาหลายเดือนจบลง ม่านปิดพร้อมเสียงปรบมือดังกึกก้อง…',
+      q: 'ในส่วนที่คุณรับผิดชอบ สิ่งที่คุณภูมิใจที่สุดคือ…',
       opts: [['D', 'ข้อมูลที่หามาได้ ทำให้ทั้งคณะเข้าใจคนดูจริงๆ'], ['A', 'การแสดงที่ทั้งยิ่งใหญ่และไม่เกินงบเลยสักบาท'], ['C', 'ตอนที่เห็นจุดพลาดหลังเวทีได้ก่อนมันจะเกิดขึ้นจริง'], ['B', 'ไอเดียฉากจบที่ไม่มีใครเคยคิดมาก่อน']],
       term: ['Feasibility', 'ความเป็นไปได้ของแผน ทั้งเรื่องเงิน คน เวลา และทรัพยากร กรรมการมักถามว่า "ทำได้จริงไหม?"'] },
-    { scene: 'เยือนโรงละครต่างเมือง', setup: 'คณะของเราได้รับเชิญไปชมการแสดงที่โรงละครชื่อดังอีกแห่งหนึ่ง ทันทีที่ก้าวเข้าไปในโถง…',
+    { scene: 'เยือนโรงละครต่างเมือง', role: 'แขกผู้มาชมละคร', setup: 'วันนี้คุณไปชมละครที่โรงละครชื่อดังอีกแห่งพร้อมเพื่อนในคณะ ทันทีที่ก้าวเข้าไปในโถง…',
       q: 'สิ่งแรกที่คุณสังเกตเห็นเกี่ยวกับโรงละครแห่งนี้คืออะไร?',
       opts: [['C', 'ทุกอย่างทั้งหน้าโรงและหลังเวทีลื่นไหลแค่ไหน มีจุดไหนติดขัด'], ['A', 'ราคาตั๋วกับจำนวนคนดู แล้วเดาว่าที่นี่ทำกำไรได้ดีไหม'], ['B', 'จุดเด่นที่ทำให้ที่นี่ต่างจากโรงอื่น และเขาน่าจะไปทางไหนต่อ'], ['D', 'ประวัติของโรงละคร และรีวิวที่คนดูพูดถึงที่นี่']],
       term: ['Benchmarking', 'การเทียบตัวเองกับองค์กรอื่นที่ทำได้ดี เพื่อดูว่าเราควรเรียนรู้หรือปรับตรงไหน'] },
-    { scene: 'ม่านสุดท้าย', setup: 'คืนการแสดงรอบสุดท้าย คุณป่วยกะทันหันจนไปโรงละครไม่ได้…',
-      q: 'ถ้าคณะขาดคุณไปหนึ่งคืน จะเกิดอะไรขึ้น?',
-      opts: [['B', 'ทุกคนไม่แน่ใจว่าการแสดงควรไปทางไหน'], ['C', 'ไม่มีใครเห็นปัญหาที่กำลังก่อตัวอยู่หลังเวที'], ['D', 'ไม่มีใครตอบได้ว่าทำไมเราถึงทำแบบนี้'], ['A', 'ไม่มีใครรู้ว่ารอบนี้คุ้มทุนหรือเปล่า']],
+    { scene: 'ม่านสุดท้าย', role: 'สมาชิกในคณะ', setup: 'คืนรอบสุดท้าย คุณป่วยกะทันหันจนไปไม่ได้ เพื่อนในคณะต้องแสดงกันเองโดยไม่มีคุณ…',
+      q: 'คุณคิดว่าคืนนั้นคณะจะขาดอะไรไปมากที่สุด?',
+      opts: [['B', 'คนที่บอกได้ว่าการแสดงควรไปทางไหน'], ['C', 'คนที่เห็นปัญหาที่กำลังก่อตัวอยู่หลังเวที'], ['D', 'คนที่ตอบได้ว่าสิ่งที่ทำอยู่มีข้อมูลอะไรรองรับ'], ['A', 'คนที่รู้ว่ารอบนี้คุ้มทุนหรือเปล่า']],
       term: ['Implementation Plan', 'แผนลงมือจริงว่าใครทำอะไร เมื่อไหร่ ใช้งบเท่าไหร่ คำตอบของคำถาม "ทำได้จริงไหม?"'] }
   ];
 
@@ -715,7 +734,7 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
     return '<article class="op-qcard ' + (dir < 0 ? 'op-in-back' : 'op-in') + '">' +
       '<div class="op-qhead"><span class="op-act">Act ' + ROMAN[i] + '</span><span class="op-scene-chip">' + q.scene + '</span>' +
       '<span class="op-progress"><span class="op-stars" aria-hidden="true">' + stars + '</span><span class="op-count">' + (i + 1) + '/10</span></span></div>' +
-      '<div class="op-story"><p class="op-setup">' + q.setup + '</p><h2 class="op-q" id="op-q">' + esc(q.q) + '</h2></div>' +
+      '<div class="op-story"><p class="op-setup">' + (q.role ? '<span class="op-role">บทของคุณ · ' + esc(q.role) + '</span> ' : '') + q.setup + '</p><h2 class="op-q" id="op-q">' + esc(q.q) + '</h2></div>' +
       '<div class="op-opts" role="group" aria-labelledby="op-q">' + q.opts.map(function (o, j) {
         return '<button type="button" class="op-opt" style="--i:' + j + '" aria-pressed="' + (sel === o[0]) + '" data-act="pick" data-v="' + o[0] + '"><span class="op-seat">' + (j + 1) + '</span><span>' + esc(o[1]) + '</span></button>';
       }).join('') + '</div>' +
@@ -734,6 +753,7 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
     var t = TYPES[res.key];
     return '<div class="op-reveal"><div class="op-plaque"><p>บทของคุณคืนนี้</p><h2>' + t.en + '</h2><span>' + t.th + ' · “' + t.persona + '”</span></div>' +
       '<div class="op-reveal-btns"><button type="button" class="op-btn op-btn-primary op-seeticket op-glow" data-act="ticket">ดูตั๋วของฉัน</button>' +
+      '<button type="button" class="op-btn op-btn-replay" data-act="restart">' + REPLAY_ICON + ' เล่นอีกครั้ง</button>' +
       '<button type="button" class="op-btn op-btn-ghost-light" data-act="cast">ดูตัวละครอื่น ↓</button></div></div>';
   }
 
@@ -746,7 +766,7 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
         '<button type="button" class="op-btn op-btn-primary" data-act="save">บันทึกเป็นรูป PNG</button>' +
         (navigator.share ? '<button type="button" class="op-btn op-btn-light" data-act="share">แชร์</button>' : '<button type="button" class="op-btn op-btn-light" data-act="copy">คัดลอกลิงก์</button>') +
         '<a class="op-btn op-btn-gold" href="' + IG + '" target="_blank" rel="noopener">' + IG_ICON + ' @cu.case.discovery</a>' +
-        '<button type="button" class="op-btn op-btn-ghost-light" data-act="restart">เล่นอีกครั้ง</button></div>' +
+        '<button type="button" class="op-btn op-btn-replay" data-act="restart">' + REPLAY_ICON + ' เล่นอีกครั้ง</button></div>' +
         '<div class="op-saved" hidden></div>' : '<div class="op-actions"><button type="button" class="op-btn op-btn-light" data-act="close">กลับ</button></div>') +
       '</div>';
   }
@@ -786,11 +806,12 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
   function loadImg(src) { return new Promise(function (ok, no) { var img = new Image(); img.onload = function () { ok(img); }; img.onerror = no; img.src = src; }); }
   function fitFont(g, text, font, size, maxW) { while (size > 18) { g.font = font.replace('{s}', size); if (g.measureText(text).width <= maxW) break; size -= 2; } }
   function wrapThai(g, text, x, y, maxW, lh) {
-    // Thai has no spaces between words, so break where the line runs out
+    // Thai has no spaces between words: break between words where the browser can find them, else between letters
+    var parts = window.Intl && Intl.Segmenter ? Array.from(new Intl.Segmenter('th', { granularity: 'word' }).segment(text), function (p) { return p.segment; }) : text.match(/.[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]*/g) || [];
     var line = '', out = y;
-    text.split('').forEach(function (ch) {
-      var test = line + ch;
-      if (g.measureText(test).width > maxW && line) { g.fillText(line, x, out); out += lh; line = ch.trim() ? ch : ''; } else line = test;
+    parts.forEach(function (w) {
+      var test = line + w;
+      if (g.measureText(test).width > maxW && line.trim()) { g.fillText(line, x, out); out += lh; line = w.trim() ? w : ''; } else line = test;
     });
     if (line) g.fillText(line, x, out);
     return out;
@@ -815,36 +836,49 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
       g.textAlign = 'center'; g.fillStyle = C.g2; g.font = 'italic 700 46px ' + PO; g.fillText('CCD Case Competition 2027', W / 2, 92);
       g.fillStyle = C.g4; g.font = '600 40px ' + TH; g.fillText('บทของฉันในทีมแข่งเคสคือ…', W / 2, 150);
       // the stage, cropped around the pool of light, with the member in it
-      var cx0 = 286, cw0 = 1100, k = W / cw0, top = 190, sh = SH * k;
+      var cx0 = 286, cw0 = 1100, k = W / cw0, top = 180, srcH = 846, sh = srcH * k;   // trim the back rows of seats to make room for the text
       g.save(); rrect(g, 0, top, W, sh, 0); g.clip();
-      g.drawImage(im[0], cx0, 0, cw0, SH, 0, top, W, sh);
+      g.drawImage(im[0], cx0, 0, cw0, srcH, 0, top, W, sh);
       var X = function (x) { return (x - cx0) * k; }, Y = function (y) { return top + y * k; };
       var ch = STAR.h * k, cw = ch * im[2].width / im[2].height, fx = X(STAR.x), fy = Y(STAR.y);
       g.fillStyle = 'rgba(20,18,54,.45)'; g.beginPath(); g.ellipse(fx, fy - 4, Math.min(cw * 0.45, 150), 16, 0, 0, 7); g.fill();
       g.drawImage(im[2], fx - cw / 2, fy - ch, cw, ch);
-      g.drawImage(im[1], cx0, 0, cw0, SH, 0, top, W, sh);
+      g.drawImage(im[1], cx0, 0, cw0, srcH, 0, top, W, sh);
       g.restore();
       // petals
-      [[90, 1080, 70, -20], [960, 260, 60, 30], [1010, 1150, 46, 60], [40, 300, 40, 10]].forEach(function (p, j) {
+      [[90, 1020, 70, -20], [960, 260, 60, 30], [1010, 1090, 46, 60], [40, 300, 40, 10]].forEach(function (p, j) {
         var pi = im[4 + (j % 3)]; g.save(); g.translate(p[0], p[1]); g.rotate(p[3] * Math.PI / 180); g.drawImage(pi, -p[2] / 2, -p[2] * pi.height / pi.width / 2, p[2], p[2] * pi.height / pi.width); g.restore();
       });
       // the member's own ticket, beside their name
-      var ty = top + sh + 36, tH = 640, tW = tH * im[3].width / im[3].height, tx = 60;
+      var ty = top + sh + 26, tH = 540, tW = tH * im[3].width / im[3].height, tx = 64;
       g.save(); g.translate(tx + tW / 2, ty + tH / 2); g.rotate(-3 * Math.PI / 180); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 30; g.shadowOffsetY = 12;
       g.drawImage(im[3], -tW / 2, -tH / 2, tW, tH); g.restore();
-      var bx = tx + tW + 50, bw = W - bx - 50, y = ty + 50;
+      var bx = tx + tW + 46, bw = W - bx - 56, y = ty + 34;
       g.textAlign = 'left'; g.fillStyle = C.g2; g.font = '600 26px ' + PO; g.fillText(t.persona.toUpperCase(), bx, y);
-      y += 66; g.fillStyle = C.g4; fitFont(g, t.en, '700 {s}px ' + PO, 52, bw); g.fillText(t.en, bx, y);
-      y += 64; g.font = '700 46px ' + TH; g.fillText(t.th, bx, y);
-      y += 52; g.fillStyle = C.g3; g.font = '500 30px ' + TH; y = wrapThai(g, t.nick, bx, y, bw, 40);
-      y += 54; g.fillStyle = C.g4; g.font = '500 28px ' + TH; y = wrapThai(g, '“' + t.quote + '”', bx, y, bw, 40);
+      y += 62; g.fillStyle = C.g4; fitFont(g, t.en, '700 {s}px ' + PO, 52, bw); g.fillText(t.en, bx, y);
+      y += 60; g.font = '700 46px ' + TH; g.fillText(t.th, bx, y);
+      y += 48; g.fillStyle = C.g3; g.font = '500 30px ' + TH; y = wrapThai(g, t.nick, bx, y, bw, 40);
+      y += 50; g.fillStyle = C.g4; g.font = '500 28px ' + TH; y = wrapThai(g, '“' + t.quote + '”', bx, y, bw, 38);
       y += 50; g.font = '600 24px ' + PO;
       t.skills.slice(0, 4).forEach(function (s) {
         var w = g.measureText(s).width + 36;
         rrect(g, bx, y - 30, Math.min(w, bw), 44, 22); g.fillStyle = 'rgba(227,181,127,.16)'; g.fill(); g.strokeStyle = C.g1; g.lineWidth = 2; g.stroke();
-        g.fillStyle = C.g4; g.fillText(s, bx + 18, y); y += 58;
+        g.fillStyle = C.g4; g.fillText(s, bx + 18, y); y += 56;
       });
-      g.textAlign = 'center'; g.fillStyle = C.g2; g.font = '500 32px ' + TH; g.fillText('มาดูกันว่าคุณเป็นสายไหน · IG @cu.case.discovery', W / 2, H - 56);
+      // their part in the opera, on a card across the page
+      var ox = 56, ow = W - 112, oy = Math.max(ty + tH, y - 20) + 26, pad = 28;
+      g.font = '500 30px ' + TH;
+      var probe = document.createElement('canvas').getContext('2d'); probe.font = g.font;
+      var lines = wrapThai(probe, t.opera, 0, 0, ow - pad * 2, 1) + 1;            // count the lines before drawing the card
+      var oh = pad + 34 + 14 + lines * 42 + pad - 14;
+      rrect(g, ox, oy, ow, oh, 22); g.fillStyle = 'rgba(255,246,224,.07)'; g.fill(); g.strokeStyle = 'rgba(227,181,127,.55)'; g.lineWidth = 2; g.stroke();
+      var dx = ox + pad + 9, dy = oy + pad + 16;
+      g.fillStyle = C.g2; g.beginPath(); g.moveTo(dx, dy - 10); g.lineTo(dx + 9, dy); g.lineTo(dx, dy + 10); g.lineTo(dx - 9, dy); g.closePath(); g.fill();
+      g.font = '700 28px ' + TH; g.fillText('บทในโรงละคร', ox + pad + 30, oy + pad + 26);
+      g.fillStyle = C.g4; g.font = '500 30px ' + TH; wrapThai(g, t.opera, ox + pad, oy + pad + 34 + 14 + 30, ow - pad * 2, 42);
+      // footer, sized to always fit inside the picture
+      g.textAlign = 'center'; g.fillStyle = C.g2; fitFont(g, 'มาดูกันว่าคุณเป็นสายไหน · IG @cu.case.discovery', '500 {s}px ' + TH, 32, W - 120);
+      g.fillText('มาดูกันว่าคุณเป็นสายไหน · IG @cu.case.discovery', W / 2, H - 50);
       return new Promise(function (ok, no) { cv.toBlob(function (b) { b ? ok(b) : no(new Error('blob')); }, 'image/png'); });
     });
   }
@@ -852,7 +886,7 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
   /* ---------- soft piano waltz, made in the browser (off until someone taps ♪) ---------- */
   function createMusic() {
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
-    var ctx = null, out, wet, timer = null, next = 0, step = 0, on = false, BEAT = 0.62;
+    var ctx = null, out, wet, fx, nbuf, timer = null, cueT = null, next = 0, step = 0, on = false, BEAT = 0.62;
     // eight bars in F: chord voicing, bass root, and a melody note on each of the three beats
     var BARS = [
       [[57, 60, 65], 41, [72, 77, 81]], [[57, 62, 65], 38, [81, 79, 77]], [[58, 62, 65], 46, [74, 77, 82]], [[55, 60, 64], 48, [79, 76, 72]],
@@ -864,6 +898,49 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
       var len = Math.floor(ctx.sampleRate * 2.2), ir = ctx.createBuffer(2, len, ctx.sampleRate);
       for (var c = 0; c < 2; c++) { var d = ir.getChannelData(c); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
       var rev = ctx.createConvolver(); rev.buffer = ir; wet = ctx.createGain(); wet.gain.value = 0.32; wet.connect(rev); rev.connect(lp);
+      fx = ctx.createGain(); fx.gain.value = 0.38; fx.connect(ctx.destination);   // drums and brass skip the soft piano filter
+      nbuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+      var nd = nbuf.getChannelData(0); for (var j = 0; j < nd.length; j++) nd[j] = Math.random() * 2 - 1;
+    }
+    // a burst of noise: snare taps and the cymbal
+    function noise(t, vol, dur, type, freq) {
+      var src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      src.buffer = nbuf; f.type = type; f.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      src.connect(f); f.connect(g); g.connect(fx); g.connect(wet); src.start(t, Math.random() * 0.5); src.stop(t + dur + 0.05);
+    }
+    // the timpani: a low drum that drops in pitch
+    function boom(t, vol, dur) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(96, t); o.frequency.exponentialRampToValueAtTime(52, t + 0.4);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(fx); g.connect(wet); o.start(t); o.stop(t + dur + 0.05);
+    }
+    // a brass note for the fanfare
+    function horn(m, t, dur, vol) {
+      [0, 4].forEach(function (cents) {
+        var o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+        o.type = 'sawtooth'; o.frequency.value = hz(m); o.detune.value = cents;
+        f.type = 'lowpass'; f.frequency.setValueAtTime(500, t); f.frequency.exponentialRampToValueAtTime(2400, t + 0.08); f.frequency.exponentialRampToValueAtTime(1100, t + dur);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.04); g.gain.setValueAtTime(vol, t + dur * 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(f); f.connect(g); g.connect(fx); g.connect(wet); o.start(t); o.stop(t + dur + 0.05);
+      });
+    }
+    // the reveal: the waltz rests, a snare roll builds, then cymbal, timpani and a ta-da on the brass; the waltz comes back after
+    function cue(rollAt, hitAt, backAt) {
+      if (!on || !ctx || ctx.state !== 'running') return;
+      clearInterval(timer); timer = null; clearTimeout(cueT);
+      var t0 = ctx.currentTime, a = t0 + rollAt, b = t0 + hitAt;
+      for (var t = a; t < b - 0.02; t += 0.045) {
+        var p = (t - a) / (b - a);
+        noise(t + (Math.random() - 0.5) * 0.006, 0.03 + 0.42 * p * p, 0.07 + 0.05 * p, 'highpass', 1400);
+        if (p > 0.55 && Math.random() < 0.25) boom(t, 0.08 + 0.2 * p, 0.35);
+      }
+      noise(b, 0.75, 2.8, 'highpass', 5200); noise(b, 0.35, 1.1, 'bandpass', 1800);
+      boom(b, 0.85, 1.8);
+      horn(72, b - 0.26, 0.12, 0.13); horn(72, b - 0.13, 0.12, 0.13);
+      [65, 69, 72, 77].forEach(function (m) { horn(m, b, 1.9, 0.09); });
+      cueT = setTimeout(function () { cueT = null; if (on && !timer) start(); }, backAt * 1000);
     }
     function key(m, t, dur, vol) {
       [[1, 'sine', 1], [2, 'triangle', 0.22], [3, 'sine', 0.06]].forEach(function (p) {
@@ -887,14 +964,14 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
       ctx.resume(); on = true; next = ctx.currentTime + 0.12;
       if (!timer) timer = setInterval(tick, 120); tick();
     }
-    function stop() { on = false; if (timer) { clearInterval(timer); timer = null; } if (ctx) ctx.suspend(); }
+    function stop() { on = false; clearTimeout(cueT); cueT = null; if (timer) { clearInterval(timer); timer = null; } if (ctx) ctx.suspend(); }
     // browsers keep sound silent until the visitor taps or clicks; this wakes it on that first touch
     function unlock() { if (on && ctx && ctx.state !== 'running') { ctx.resume(); next = ctx.currentTime + 0.12; } }
     document.addEventListener('visibilitychange', function () {
       if (!ctx || !on) return;
       if (document.hidden) { clearInterval(timer); timer = null; ctx.suspend(); } else start();
     });
-    return { toggle: function () { if (on) stop(); else start(); return on; }, start: start, unlock: unlock, isOn: function () { return on; } };
+    return { toggle: function () { if (on) stop(); else start(); return on; }, start: start, unlock: unlock, cue: cue, isOn: function () { return on; } };
   }
 
   /* ---------- the counter (only when COUNTER is set) ---------- */
@@ -967,15 +1044,27 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
     }
     function showQ(dir) {
       panel.innerHTML = questionHTML(st.i, st.answers[st.i], dir || 1);
-      panel.scrollTop = 0;
+      panel.scrollTop = 0; fitCard();
       var b = panel.querySelector('.op-opt'); if (b) b.focus({ preventScroll: true });
     }
+    // when a question is too tall for the screen, tighten the spacing, then the type, a step at a time
+    function fitCard() {
+      var c = panel.querySelector('.op-qcard'); if (!c) return;
+      c.classList.remove('fit1', 'fit2', 'fit3');
+      ['fit1', 'fit2', 'fit3'].some(function (f) {
+        if (c.scrollHeight <= c.clientHeight + 1) return true;
+        c.classList.add(f); return false;
+      });
+    }
+    window.addEventListener('resize', fitCard);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCard);
     function next() {
       if (st.i === 4) halfway();
       if (st.i < 9) { st.i++; showQ(1); dance(); } else submit();
     }
     function submit() {
       st.res = analyze(st.answers); st.blob = null; track('result-' + st.res.key);
+      if (music) music.cue(3.3, 7.75, 11.6);                        // drumroll while the spotlight searches, crash as the curtain opens
       mode('exit');                                                // the act and the dancers leave the stage
       later(function () { mode('search'); panel.innerHTML = ''; msg.innerHTML = loadingHTML(); }, 900); // the curtain closes; a round spotlight searches it
       later(function () { mode('found'); }, 6300);                 // …and settles at centre stage
