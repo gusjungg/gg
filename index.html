@@ -492,7 +492,7 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
   var IG = 'https://www.instagram.com/cu.case.discovery/';
   // Result counter (optional, free, no cookies): make a GoatCounter site at goatcounter.com and put its code here,
   // e.g. 'ccd2027' for ccd2027.goatcounter.com. Left empty, nothing is counted and nothing is loaded.
-  var COUNTER = '';
+  var COUNTER = 'gusjung';
   // the stage artwork is 1672 × 941; its floor runs from y≈745 to the gold edge at y≈828
   var SW = 1672, SH = 941;
   // the dancers stand at 85% of their size in the artwork, at the same spots, so the act fits between them
@@ -898,6 +898,8 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
   /* ---------- the counter (only when COUNTER is set) ---------- */
   var counted = [];
   function loadCounter() {
+    var host = location.hostname || '';
+    if (!/^https?:$/.test(location.protocol) || host === 'localhost' || /claude/i.test(host)) COUNTER = ''; // only the real website counts
     if (!COUNTER || document.querySelector('script[data-goatcounter]')) return;
     var s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js';
     s.setAttribute('data-goatcounter', 'https://' + COUNTER + '.goatcounter.com/count');
