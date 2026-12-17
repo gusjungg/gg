@@ -142,7 +142,7 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
 
 /* the round spotlight that searches the closed curtain: one even disc of light */
 .op-searcher{position:absolute;z-index:9;left:30%;top:40%;width:22%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:rgba(255,220,130,.74);box-shadow:0 0 0 1.5px rgba(255,236,190,.7);mix-blend-mode:screen;opacity:0;pointer-events:none;transition:opacity .6s}
-.op-show[data-mode="search"] .op-searcher{opacity:1;animation:op-search 4.6s ease-in-out .5s both}
+.op-show[data-mode="search"] .op-searcher{opacity:1;transition:opacity .6s 1.6s;animation:op-search 3.6s ease-in-out 1.7s both}
 .op-show[data-mode="found"] .op-searcher{opacity:1;left:48.7%;top:45%;width:30%;transition:left .9s cubic-bezier(.5,0,.3,1),top .9s cubic-bezier(.5,0,.3,1),width .9s cubic-bezier(.5,0,.3,1)}
 .op-show[data-mode="reveal"] .op-searcher{left:48.7%;top:45%;width:30%;opacity:0;transition:opacity 1.2s .4s}
 .op-show[data-mode="reveal"] .op-actor-img{animation:op-spin-in 1.5s cubic-bezier(.2,.7,.3,1) .5s both,op-actor-idle 3.4s ease-in-out 2s infinite}
@@ -259,6 +259,28 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
 .op-promo .op-eyebrow{color:var(--gold)}
 .op-toast{position:fixed;left:50%;bottom:24px;z-index:80;transform:translateX(-50%);background:var(--cream);color:var(--navy);padding:10px 18px;border-radius:var(--radius-pill);font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 
+
+/* the ticket's story card: louder, in the member's own colour */
+.tk-card{font-size:16.5px;line-height:1.65;padding:0 22px 20px;overflow:hidden;border-radius:18px;box-shadow:inset 0 0 0 3px var(--gold),0 0 0 4px rgba(227,181,127,.35),0 18px 40px rgba(0,0,0,.45);animation:op-popin .7s cubic-bezier(.2,1.2,.4,1) .25s both}
+.tk-head{margin:0 -22px 14px;padding:16px 22px 14px;background:linear-gradient(135deg,var(--acc,var(--crimson)),var(--midnight));border-bottom:3px solid var(--gold)}
+.tk-eyebrow{color:var(--gold);font-size:14px}
+.tk-en{color:var(--cream);font-size:clamp(28px,3.4vw,38px);text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.tk-th{color:var(--gold);font-size:19px}
+.tk-th span{color:var(--cream)}
+.tk-score{background:var(--cream);color:var(--navy)}
+.tk-score b{color:var(--crimson)}
+.tk-look{font-size:13.5px;font-weight:500;font-style:italic;color:#7a7494;margin-bottom:4px}
+.tk-label{display:inline-block;margin:14px 0 6px;padding:3px 14px;border-radius:var(--radius-pill);background:var(--crimson);color:var(--cream);font-size:14px;letter-spacing:.02em}
+.tk-text{font-size:17px}
+.tk-quote{font-size:18px;padding:10px 16px;border-left-width:6px;background:rgba(227,181,127,.35);color:var(--wine)}
+.tk-list li{margin:3px 0}
+.tk-list li::marker{color:var(--crimson)}
+.tk-chips span{font-size:14px;padding:5px 14px;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.tk-note{margin:10px 0 0;padding:10px 14px;border-radius:12px;font-size:16px;font-weight:600;line-height:1.55;background:#fff;box-shadow:inset 4px 0 0 var(--crimson),0 4px 12px rgba(103,5,22,.12)}
+.tk-note b{display:inline-block;margin-right:6px;padding:1px 10px;border-radius:var(--radius-pill);background:var(--crimson);color:var(--cream)}
+.tk-note + .tk-note{box-shadow:inset 4px 0 0 var(--antique-gold),0 4px 12px rgba(103,5,22,.12)}
+.tk-note + .tk-note b{background:var(--navy);color:var(--gold)}
+
 /* a wide act gets two answers per row */
 @container (min-width:600px){ .op-opts{grid-template-columns:1fr 1fr} }
 
@@ -270,7 +292,7 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
   .op-welcome{left:calc(50% - 50cqw + 14px);width:calc(100cqw - 28px);top:2.5%;bottom:auto;text-align:center}
   .op-welcome .op-intro-text{text-align:center;padding:16px 16px 18px}
   .op-welcome .op-w-title em{display:inline}
-  .op-panel{left:calc(50% - 50cqw + 8px);width:calc(100cqw - 16px);top:8px;bottom:34%;justify-content:flex-start}
+  .op-panel{left:calc(50% - 50cqw + 8px);width:calc(100cqw - 16px);top:8px;bottom:34%;justify-content:center}
   .op-bal{left:calc(50% - 50cqw - 2px) !important;top:auto !important;bottom:13%;height:23% !important;width:calc(23cqh * 268 / 332) !important}
   .op-pia{left:calc(50% + 50cqw - 23cqh * 342 / 291 + 4px) !important;top:auto !important;bottom:15.4%;height:23% !important;width:calc(23cqh * 342 / 291) !important}
   .op-msg{left:calc(50% - 50cqw + 10px);width:calc(100cqw - 20px)}
@@ -354,6 +376,8 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
   .op-host{transform:translateX(-50%) !important}
 }
 .op-nw{white-space:nowrap}
+@container opbox (min-aspect-ratio:3/5) and (max-aspect-ratio:6/5){ .op-panel{bottom:24%} }
+.tk-card .tk-note{margin-top:12px}
 </style>
 </head>
 <body>
@@ -784,17 +808,17 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
       st.res = analyze(st.answers); st.blob = null;
       mode('exit');                                                // the act and the dancers leave the stage
       later(function () { mode('search'); panel.innerHTML = ''; msg.innerHTML = loadingHTML(); }, 900); // the curtain closes; a round spotlight searches it
-      later(function () { mode('found'); }, 5600);                 // …and settles at centre stage
+      later(function () { mode('found'); }, 6300);                 // …and settles at centre stage
       later(function () {
         actor.innerHTML = '<span class="op-actor-shadow"></span>' + charImg(st.res.key, 'op-actor-img');
         mode('reveal'); msg.innerHTML = '';                        // the curtain opens on your member, alone in the light
         if (!reduce) { var f = Math.min(1, boxEl.clientWidth / fall.clientWidth) * 50; petals(fall, 34, 50 - f, 50 + f); }
-      }, 6800);
+      }, 7500);
       later(function () {
         view('result'); msg.innerHTML = revealHTML(st.res);
         after.innerHTML = castHTML(st.res.key) + promoHTML();
-      }, 9000);
-      later(function () { openModal(); }, 10200);
+      }, 9700);
+      later(function () { openModal(); }, 10900);
     }
     function pick(v) {
       st.answers[st.i] = v;

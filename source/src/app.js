@@ -327,17 +327,17 @@
       st.res = analyze(st.answers); st.blob = null;
       mode('exit');                                                // the act and the dancers leave the stage
       later(function () { mode('search'); panel.innerHTML = ''; msg.innerHTML = loadingHTML(); }, 900); // the curtain closes; a round spotlight searches it
-      later(function () { mode('found'); }, 5600);                 // …and settles at centre stage
+      later(function () { mode('found'); }, 6300);                 // …and settles at centre stage
       later(function () {
         actor.innerHTML = '<span class="op-actor-shadow"></span>' + charImg(st.res.key, 'op-actor-img');
         mode('reveal'); msg.innerHTML = '';                        // the curtain opens on your member, alone in the light
         if (!reduce) { var f = Math.min(1, boxEl.clientWidth / fall.clientWidth) * 50; petals(fall, 34, 50 - f, 50 + f); }
-      }, 6800);
+      }, 7500);
       later(function () {
         view('result'); msg.innerHTML = revealHTML(st.res);
         after.innerHTML = castHTML(st.res.key) + promoHTML();
-      }, 9000);
-      later(function () { openModal(); }, 10200);
+      }, 9700);
+      later(function () { openModal(); }, 10900);
     }
     function pick(v) {
       st.answers[st.i] = v;
