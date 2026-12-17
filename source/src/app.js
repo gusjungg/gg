@@ -309,11 +309,13 @@
       if (!timer) timer = setInterval(tick, 120); tick();
     }
     function stop() { on = false; if (timer) { clearInterval(timer); timer = null; } if (ctx) ctx.suspend(); }
+    // browsers keep sound silent until the visitor taps or clicks; this wakes it on that first touch
+    function unlock() { if (on && ctx && ctx.state !== 'running') { ctx.resume(); next = ctx.currentTime + 0.12; } }
     document.addEventListener('visibilitychange', function () {
       if (!ctx || !on) return;
       if (document.hidden) { clearInterval(timer); timer = null; ctx.suspend(); } else start();
     });
-    return { toggle: function () { if (on) stop(); else start(); return on; } };
+    return { toggle: function () { if (on) stop(); else start(); return on; }, start: start, unlock: unlock, isOn: function () { return on; } };
   }
 
   /* ---------- the counter (only when COUNTER is set) ---------- */
@@ -439,7 +441,19 @@
       catch (e) { say('คัดลอกไม่สำเร็จ ลองคัดลอกจากแถบที่อยู่แทนนะ'); }
     }
 
-    var music = null;
+    // music is on by default; it starts sounding on the visitor's first tap (browsers allow nothing sooner)
+    var music = createMusic(), musicPref = 'on';
+    try { musicPref = localStorage.getItem('ccd-music') || 'on'; } catch (err) {}
+    function musicBtn(on) {
+      var mb = root.querySelector('.op-music'); if (!mb) return;
+      mb.setAttribute('aria-pressed', String(on));
+      mb.setAttribute('aria-label', on ? 'ปิดเพลงประกอบ' : 'เปิดเพลงประกอบ'); mb.title = mb.getAttribute('aria-label');
+    }
+    if (music && musicPref !== 'off') {
+      music.start(); musicBtn(true);
+      var wake = function () { music.unlock(); ['pointerdown', 'keydown', 'touchend'].forEach(function (ev) { document.removeEventListener(ev, wake, true); }); };
+      ['pointerdown', 'keydown', 'touchend'].forEach(function (ev) { document.addEventListener(ev, wake, true); });
+    }
     loadCounter();
     noteBox.innerHTML = notes(5, false);
     op.addEventListener('click', function (e) {
@@ -458,10 +472,9 @@
       else if (a === 'save') { save(b); track('save-image'); }
       else if (a === 'share') { share(); track('share'); }
       else if (a === 'music') {
-        if (!music) music = createMusic();
         if (!music) { say('เบราว์เซอร์นี้เล่นเพลงไม่ได้'); return; }
-        var playing = music.toggle(); b.setAttribute('aria-pressed', String(playing));
-        b.setAttribute('aria-label', playing ? 'ปิดเพลงประกอบ' : 'เปิดเพลงประกอบ'); b.title = b.getAttribute('aria-label');
+        var playing = music.toggle(); musicBtn(playing);
+        try { localStorage.setItem('ccd-music', playing ? 'on' : 'off'); } catch (err) {}
       }
       else if (a === 'copy') copy();
       else if (a === 'restart') showStart();
