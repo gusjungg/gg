@@ -9,7 +9,8 @@
   var IG = 'https://www.instagram.com/cu.case.discovery/';
   // the stage artwork is 1672 × 941; its floor runs from y≈745 to the gold edge at y≈828
   var SW = 1672, SH = 941;
-  var BAL = { x: 78, y: 428, w: 315, h: 391 }, PIA = { x: 1131, y: 454, w: 402, h: 342 };
+  // the dancers stand at 85% of their size in the artwork, at the same spots, so the act fits between them
+  var BAL = { x: 78, y: 487, w: 268, h: 332 }, PIA = { x: 1191, y: 505, w: 342, h: 291 };
   var STAR = { x: 814, y: 803, h: 520 };          // the member stands in the pool of light
   var CUR = { w: 837, h: 800 };                     // each half of the front curtain
 
@@ -85,35 +86,29 @@
 
   /* ---------- views ---------- */
   function shellHTML() {
-    var mini = ART.mini;
     return '<div class="op" data-view="intro">' + skyHTML(70, 11) +
       '<header class="op-top"><div class="op-brand"><b>CCD 2027</b><span>Chulalongkorn Case Discovery</span></div>' +
       '<a class="op-ig" href="' + IG + '" target="_blank" rel="noopener">' + IG_ICON + '<span>@cu.case.discovery</span></a></header>' +
-      '<main class="op-main">' +
-      // the opening: the host on the little stage
-      '<section class="op-intro" data-step="idle">' +
-      '<div class="op-intro-art" style="aspect-ratio:' + mini.w + '/' + mini.h + '">' +
-      '<span class="op-mini-glow" aria-hidden="true"></span>' +
-      '<img class="op-mini" src="' + mini.src + '" alt="เวทีเล็กพร้อมสปอตไลต์">' +
-      '<span class="op-mini-beam" aria-hidden="true"></span>' + dustHTML(12, 3, 'op-mini-dust') +
-      '<img class="op-host" src="' + ART.host + '" alt="พิธีกรในชุดสูทสีครีม กางแขนต้อนรับ" style="left:' + mini.hx + '%;top:' + mini.hy + '%;width:' + mini.hw + '%">' +
-      '</div><div class="op-intro-ui"></div></section>' +
-      // the show: the grand stage above the question
-      '<section class="op-show" data-mode="closed" hidden>' +
-      '<div class="op-win" style="aspect-ratio:' + SW + '/' + SH + '">' +
+      '<main class="op-main"><section class="op-show" data-mode="welcome"><div class="op-box">' +
+      // one stage for the whole night, sized to fill the screen; everything else stands on it
+      '<div class="op-win">' +
       '<img class="op-layer op-open" src="' + ART.stage.open + '" alt="เวทีโรงละคร CCD">' +
       '<span class="op-cone" aria-hidden="true"></span><span class="op-lamp" aria-hidden="true"></span>' + dustHTML(16, 5, 'op-cone-dust') +
       '<div class="op-actor" style="left:' + pct(STAR.x, SW) + ';bottom:' + pct(SH - STAR.y, SH) + ';height:' + pct(STAR.h, SH) + '"></div>' +
       '<div class="op-curtain l" aria-hidden="true" style="width:' + pct(CUR.w, SW) + ';height:' + pct(CUR.h, SH) + '"><img src="' + ART.stage.curtainL + '" alt=""></div>' +
       '<div class="op-curtain r" aria-hidden="true" style="width:' + pct(CUR.w, SW) + ';height:' + pct(CUR.h, SH) + '"><img src="' + ART.stage.curtainR + '" alt=""></div>' +
+      // the showman in front of the closed curtain, in his own round spotlight
+      '<span class="op-hostlight" aria-hidden="true"></span><span class="op-hostpool" aria-hidden="true"></span>' +
+      '<img class="op-host" src="' + ART.host + '" alt="พิธีกรในชุดสูทสีครีม กางแขนต้อนรับหน้าม่านที่ยังปิดอยู่">' +
       '<img class="op-layer op-frame" src="' + ART.stage.frame + '" alt="" aria-hidden="true">' +
       '<span class="op-twinkle t1" aria-hidden="true"></span><span class="op-twinkle t2" aria-hidden="true"></span>' +
       '<div class="op-dancer op-bal" style="' + box(BAL) + '"><div class="op-mv"><img src="' + ART.dancers.ballerina + '" alt="นักบัลเลต์กำลังร่ายรำ"></div></div>' +
       '<div class="op-dancer op-pia" style="' + box(PIA) + '"><div class="op-mv"><img src="' + ART.dancers.pianist + '" alt="นักเปียโนกำลังบรรเลง"></div><span class="op-notes" aria-hidden="true"></span></div>' +
       '<div class="op-searcher" aria-hidden="true"></div><div class="op-fall" aria-hidden="true"></div>' +
-      '</div>' +
-      '<div class="op-panel" aria-live="polite"></div></section>' +
-      '</main>' +
+      '<div class="op-slot op-welcome"></div>' +
+      '<div class="op-slot op-panel" aria-live="polite"></div>' +
+      '<div class="op-slot op-msg" aria-live="polite"></div>' +
+      '</div></div></section></main>' +
       '<div class="op-after"></div>' +
       '<div class="op-swoosh" aria-hidden="true"></div>' +
       '<div class="op-modal" hidden role="dialog" aria-modal="true" aria-label="ตั๋วของคุณ"></div>' +
@@ -172,20 +167,28 @@
       '</div>';
   }
 
-  /* rose petals from CCD's petal artwork: a sideways swoosh across the screen, or a fall over the stage */
-  function petals(boxEl, n, kind) {
+  /* rose petals from CCD's petal artwork, falling over the stage during the reveal */
+  function petals(boxEl, n, from, to) {
     var r = rand((Date.now() & 0xffff) + n), s = '';
     for (var i = 0; i < n; i++) {
-      var src = ART.petals[i % ART.petals.length];
-      if (kind === 'swoosh') {
-        s += '<img class="swoosh" src="' + src + '" alt="" style="top:' + (r() * 92).toFixed(1) + '%;--w:' + (22 + r() * 46).toFixed(0) + 'px;--dur:' + (1.5 + r() * 1.3).toFixed(2) +
-          's;--del:' + (r() * 1.1).toFixed(2) + 's;--y:' + ((r() - 0.5) * 34).toFixed(1) + 'vh;--wob:' + ((r() - 0.5) * 12).toFixed(1) + 'vh;--rot:' + (r() * 720 - 360).toFixed(0) + 'deg">';
-      } else {
-        s += '<img class="fall" src="' + src + '" alt="" style="left:' + (r() * 100).toFixed(1) + '%;--w:' + (14 + r() * 22).toFixed(0) + 'px;--dur:' + (3 + r() * 2.5).toFixed(2) +
-          's;--del:' + (r() * 1.6).toFixed(2) + 's;--x:' + ((r() - 0.5) * 120).toFixed(0) + 'px;--rot:' + (r() * 900 - 450).toFixed(0) + 'deg">';
-      }
+      s += '<img class="fall" src="' + ART.petals[i % ART.petals.length] + '" alt="" style="left:' + (from + r() * (to - from)).toFixed(1) + '%;--w:' + (14 + r() * 22).toFixed(0) + 'px;--dur:' + (3 + r() * 2.5).toFixed(2) +
+        's;--del:' + (r() * 1.6).toFixed(2) + 's;--x:' + ((r() - 0.5) * 120).toFixed(0) + 'px;--rot:' + (r() * 900 - 450).toFixed(0) + 'deg">';
     }
     boxEl.innerHTML = s;
+  }
+  /* halfway: one sweeping stream of petals, like a gust carrying them across the theatre */
+  function petalStream(boxEl, W, H) {
+    var r = rand((Date.now() & 0xffff) + 9), s = '';
+    function curve(dy) {
+      return "path('M " + (-0.18 * W).toFixed(0) + ' ' + (0.94 * H + dy).toFixed(0) + ' C ' + (0.22 * W).toFixed(0) + ' ' + (0.42 * H + dy).toFixed(0) + ', ' +
+        (0.56 * W).toFixed(0) + ' ' + (0.9 * H + dy).toFixed(0) + ', ' + (1.18 * W).toFixed(0) + ' ' + (0.06 * H + dy).toFixed(0) + "')";
+    }
+    for (var i = 0; i < 46; i++) {
+      var lane = (r() - 0.5) * Math.min(H, W) * 0.16;
+      s += '<span class="sw" style="offset-path:' + curve(lane) + ';--del:' + (i * 0.038 + r() * 0.05).toFixed(3) + 's;--w:' + (28 + r() * 30).toFixed(0) + 'px">' +
+        '<img src="' + ART.petals[i % ART.petals.length] + '" alt="" style="--rot:' + (r() * 900 - 450).toFixed(0) + 'deg;--sp:' + (0.6 + r() * 0.8).toFixed(2) + 's"></span>';
+    }
+    boxEl.innerHTML = s + '<p class="op-sw-text"><b>ครึ่งทางแล้ว!</b><span>อีก 5 องก์ ม่านจะเปิดเผยว่าคุณคือใคร</span></p>';
   }
   function notes(n, burst) {
     var r = rand((Date.now() & 0xfff) + 3), s = '', glyph = ['♪', '♫', '♩', '♬'];
@@ -265,8 +268,8 @@
   /* ---------- the app ---------- */
   function mountQuiz(root) {
     root.innerHTML = shellHTML();
-    var op = root.querySelector('.op'), intro = root.querySelector('.op-intro'), ui = root.querySelector('.op-intro-ui'),
-      show = root.querySelector('.op-show'), panel = root.querySelector('.op-panel'),
+    var op = root.querySelector('.op'), ui = root.querySelector('.op-welcome'), msg = root.querySelector('.op-msg'),
+      show = root.querySelector('.op-show'), boxEl = root.querySelector('.op-box'), panel = root.querySelector('.op-panel'),
       actor = root.querySelector('.op-actor'), after = root.querySelector('.op-after'), modal = root.querySelector('.op-modal'),
       pop = root.querySelector('.op-pop'), toast = root.querySelector('.op-toast'), swoosh = root.querySelector('.op-swoosh'),
       fall = root.querySelector('.op-fall'), bal = root.querySelector('.op-bal'), pia = root.querySelector('.op-pia'),
@@ -279,7 +282,7 @@
     function say(text) { toast.textContent = text; toast.hidden = false; clearTimeout(say.t); say.t = setTimeout(function () { toast.hidden = true; }, 2600); }
     function view(v) { op.dataset.view = v; }
     function mode(m) { show.dataset.mode = m; }
-    function closeModal() { modal.hidden = true; modal.innerHTML = ''; var b = panel.querySelector('.op-seeticket'); if (b) b.focus({ preventScroll: true }); }
+    function closeModal() { modal.hidden = true; modal.innerHTML = ''; var b = msg.querySelector('.op-seeticket'); if (b) b.focus({ preventScroll: true }); }
     function openModal(key) {
       modal.innerHTML = modalHTML(key || st.res.key, st.res); modal.hidden = false; modal.scrollTop = 0;
       var f = modal.querySelector('[data-act="save"]') || modal.querySelector('.op-x'); if (f) f.focus({ preventScroll: true });
@@ -293,26 +296,23 @@
       later(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 3600);
     }
     function halfway() {
-      if (!reduce) { petals(swoosh, 44, 'swoosh'); later(function () { swoosh.innerHTML = ''; }, 4200); }
-      pop.innerHTML = '<div class="op-paper"><span class="op-paper-pin" aria-hidden="true"></span><b>ครึ่งทางแล้ว!</b><span>อีก 5 องก์ ม่านจะเปิดเผยว่าคุณคือใคร</span><em>— Intermission —</em></div>';
-      pop.hidden = false; later(function () { pop.hidden = true; pop.innerHTML = ''; }, 3300);
+      if (reduce) { say('ครึ่งทางแล้ว! อีก 5 องก์'); return; }
+      petalStream(swoosh, window.innerWidth, window.innerHeight);
+      later(function () { swoosh.innerHTML = ''; }, 4600);
     }
 
     function showStart() {
       clearTimers(); closeModal(); pop.hidden = true; swoosh.innerHTML = ''; fall.innerHTML = '';
       st = { i: 0, answers: new Array(10).fill(null), res: null, blob: null };
-      view('intro'); intro.dataset.step = 'idle'; intro.hidden = false; show.hidden = true;
-      mode('closed'); actor.innerHTML = ''; after.innerHTML = ''; panel.innerHTML = '';
+      view('intro'); mode('welcome'); actor.innerHTML = ''; after.innerHTML = ''; panel.innerHTML = ''; msg.innerHTML = '';
       ui.innerHTML = welcomeHTML();
       window.scrollTo(0, 0);
     }
     function startShow() {
-      intro.dataset.step = 'bow';                                   // the host bows…
-      later(function () { intro.dataset.step = 'exit'; }, 1000);     // …and walks off into the wings
-      later(function () { intro.dataset.step = 'dark'; }, 2300);     // the house goes dark
-      later(function () { intro.hidden = true; show.hidden = false; view('show'); mode('closed'); }, 2900); // the grand curtain, closed
-      later(function () { mode('open'); }, 3500);                    // the curtain opens…
-      later(function () { mode('quiz'); st.i = 0; showQ(1); }, 4700); // …the dancers take their places and Act I begins
+      mode('bow');                                                   // the showman bows in his spotlight…
+      later(function () { mode('walk'); }, 1000);                    // …and walks off into the wings
+      later(function () { view('show'); mode('open'); ui.innerHTML = ''; }, 2400); // the curtain opens…
+      later(function () { mode('quiz'); st.i = 0; showQ(1); }, 3800); // …the dancers take their places and Act I appears centre stage
     }
     function showQ(dir) {
       panel.innerHTML = questionHTML(st.i, st.answers[st.i], dir || 1);
@@ -325,16 +325,16 @@
     }
     function submit() {
       st.res = analyze(st.answers); st.blob = null;
-      mode('exit'); panel.innerHTML = loadingHTML();               // the dancers leave the stage
-      later(function () { mode('search'); }, 900);                 // the curtain closes; a round spotlight searches it
+      mode('exit');                                                // the act and the dancers leave the stage
+      later(function () { mode('search'); panel.innerHTML = ''; msg.innerHTML = loadingHTML(); }, 900); // the curtain closes; a round spotlight searches it
       later(function () { mode('found'); }, 5600);                 // …and settles at centre stage
       later(function () {
         actor.innerHTML = '<span class="op-actor-shadow"></span>' + charImg(st.res.key, 'op-actor-img');
-        mode('reveal');                                            // the curtain opens on your member, alone in the light
-        if (!reduce) petals(fall, 34, 'fall');
+        mode('reveal'); msg.innerHTML = '';                        // the curtain opens on your member, alone in the light
+        if (!reduce) { var f = Math.min(1, boxEl.clientWidth / fall.clientWidth) * 50; petals(fall, 34, 50 - f, 50 + f); }
       }, 6800);
       later(function () {
-        view('result'); panel.innerHTML = revealHTML(st.res);
+        view('result'); msg.innerHTML = revealHTML(st.res);
         after.innerHTML = castHTML(st.res.key) + promoHTML();
       }, 9000);
       later(function () { openModal(); }, 10200);
