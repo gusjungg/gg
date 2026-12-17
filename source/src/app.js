@@ -10,7 +10,7 @@
   // the stage artwork is 1672 × 941; its floor runs from y≈745 to the gold edge at y≈828
   var SW = 1672, SH = 941;
   // the dancers stand at 85% of their size in the artwork, at the same spots, so the act fits between them
-  var BAL = { x: 78, y: 487, w: 268, h: 332 }, PIA = { x: 1191, y: 505, w: 342, h: 291 }, COU = { x: 681, y: 473, w: 266, h: 332 };
+  var BAL = { x: 78, y: 487, w: 268, h: 332 }, PIA = { x: 1191, y: 505, w: 342, h: 291 }, COU = { x: 670, y: 455, w: 288, h: 360 };
   var STAR = { x: 814, y: 803, h: 520 };          // the member stands in the pool of light
   var CUR = { w: 837, h: 800 };                     // each half of the front curtain
 
@@ -291,7 +291,7 @@
     function dance() {
       if (reduce) return;
       var m = ['pirouette', 'leap', 'bow'][st.i % 3];
-      var c = ['spin', 'twirl', 'dip'][st.i % 3];
+      var c = ['spin', 'dip', 'twirl'][st.i % 3];
       bal.classList.remove('pirouette', 'leap', 'bow'); cou.classList.remove('spin', 'twirl', 'dip'); pia.classList.remove('burst'); void bal.offsetWidth;
       bal.classList.add(m); cou.classList.add(c); pia.classList.add('burst');
       var b = document.createElement('span'); b.className = 'op-burst'; b.innerHTML = notes(6, true); noteBox.appendChild(b);
