@@ -453,8 +453,8 @@
     // when a question is too tall for the screen, tighten the spacing, then the type, a step at a time
     function fitCard() {
       var c = panel.querySelector('.op-qcard'); if (!c) return;
-      c.classList.remove('fit1', 'fit2', 'fit3');
-      ['fit1', 'fit2', 'fit3'].some(function (f) {
+      c.classList.remove('fit1', 'fit2', 'fit3', 'fit4');
+      ['fit1', 'fit2', 'fit3', 'fit4'].some(function (f) {
         if (c.scrollHeight <= c.clientHeight + 1) return true;
         c.classList.add(f); return false;
       });
