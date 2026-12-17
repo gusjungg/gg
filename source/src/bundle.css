@@ -91,7 +91,10 @@
 .op-w-title{margin:0 0 12px;font-size:clamp(32px,4.4cqw,68px);line-height:1.08;font-weight:700;color:var(--cream);text-shadow:0 3px 0 var(--wine),0 8px 30px rgba(0,0,0,.6)}
 .op-w-title em{display:block;font-style:italic;background:linear-gradient(100deg,var(--antique-gold) 20%,#fff1cf 45%,var(--gold) 60%,var(--antique-gold) 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:op-goldsheen 3.5s linear infinite;text-shadow:none;filter:drop-shadow(0 3px 0 var(--wine))}
 .op-w-sub{font-size:clamp(16px,1.5cqw,21px);line-height:1.6;color:var(--cream);margin:0 0 20px;max-width:30em;text-shadow:0 2px 8px rgba(0,0,0,.7)}
-.op-cta{font-size:clamp(17px,1.5cqw,20px);padding:14px 32px}
+.op-cta{position:relative;font-size:clamp(19px,1.8cqw,25px);font-weight:700;padding:16px 40px;background:linear-gradient(180deg,#FFE27A,#FFC62E);color:var(--navy);box-shadow:0 5px 0 #B8862B,0 0 0 3px rgba(255,236,160,.55),0 0 34px rgba(255,205,60,.75);animation:op-ctapulse 1.8s ease-in-out infinite}
+.op-cta::after{content:"";position:absolute;inset:-4px;border-radius:inherit;border:3px solid #FFD84D;opacity:0;pointer-events:none;animation:op-ctaring 1.8s ease-out infinite}
+.op-cta:hover:not(:disabled){background:linear-gradient(180deg,#FFEB9C,#FFD24D);transform:translateY(-2px) scale(1.03);box-shadow:0 7px 0 #B8862B,0 0 0 3px rgba(255,236,160,.7),0 0 46px rgba(255,205,60,.9)}
+.op-cta:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #B8862B,0 0 30px rgba(255,205,60,.7)}
 .op-fine{margin:12px 0 0;font-size:14px;color:var(--cream);text-shadow:0 2px 6px rgba(0,0,0,.7)}
 
 /* places on the stage: the welcome, the act (centre stage, between the dancers), the message, the plaque */
@@ -266,7 +269,7 @@
   .op-w-kicker{margin-bottom:8px;font-size:20px}
   .op-w-title{font-size:clamp(28px,8cqw,40px);margin-bottom:6px}
   .op-w-sub{font-size:16px;margin:0 auto 12px}
-  .op-cta{font-size:17px;padding:12px 26px}
+  .op-cta{font-size:19px;padding:14px 32px}
 }
 @media (max-width:640px){
   .op-sw-text{padding:14px 22px 16px;white-space:normal;width:min(84vw,360px)}
@@ -289,6 +292,8 @@
 @keyframes op-pulse{0%,100%{box-shadow:0 4px 0 var(--wine),0 0 0 0 rgba(227,181,127,.55)}50%{box-shadow:0 4px 0 var(--wine),0 0 0 10px rgba(227,181,127,0)}}
 @keyframes op-tw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.95;transform:scale(1.2)}}
 @keyframes op-rise{0%{opacity:0;transform:translate(0,0)}15%{opacity:.9}85%{opacity:.6}100%{opacity:0;transform:translate(var(--x),-110cqh)}}
+@keyframes op-ctapulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes op-ctaring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.35,1.7)}}
 @keyframes op-glowpulse{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
 @keyframes op-hlpulse{0%,100%{transform:translate(-50%,-50%) scale(.97)}50%{transform:translate(-50%,-50%) scale(1.03)}}
 @keyframes op-beam{0%,100%{opacity:.55}50%{opacity:1}}

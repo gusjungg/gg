@@ -122,7 +122,7 @@
       '<h1 class="op-w-title">CCD Case Competition <em>2027</em></h1>' +
       '<p class="op-w-sub">คืนนี้ม่านกำลังจะเปิด มาดูกันว่าในทีมแข่งเคส คุณคือสมาชิกแบบไหน?</p>' +
       '<button type="button" class="op-btn op-btn-primary op-glow op-cta" data-act="start">เปิดม่าน · เริ่มการแสดง</button>' +
-      '<p class="op-fine">10 องก์ · ประมาณ 2 นาที · ตอบตามใจ ไม่มีถูกผิด</p></div>';
+      '</div>';
   }
 
   function questionHTML(i, sel, dir) {
