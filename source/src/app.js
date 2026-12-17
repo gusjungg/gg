@@ -7,6 +7,9 @@
   var ART = /*ART*/null;
   var C = { n1: '#141236', n2: '#151249', n3: '#373B7C', n4: '#607BB2', p1: '#4C366D', p2: '#994B70', r1: '#670516', r2: '#980B27', r3: '#B35655', r4: '#D83D46', g1: '#B89350', g2: '#E3B57F', g3: '#DAB787', g4: '#F8E5C2' };
   var IG = 'https://www.instagram.com/cu.case.discovery/';
+  // Result counter (optional, free, no cookies): make a GoatCounter site at goatcounter.com and put its code here,
+  // e.g. 'ccd2027' for ccd2027.goatcounter.com. Left empty, nothing is counted and nothing is loaded.
+  var COUNTER = '';
   // the stage artwork is 1672 × 941; its floor runs from y≈745 to the gold edge at y≈828
   var SW = 1672, SH = 941;
   // the dancers stand at 85% of their size in the artwork, at the same spots, so the act fits between them
@@ -88,7 +91,8 @@
   function shellHTML() {
     return '<div class="op" data-view="intro">' + skyHTML(70, 11) +
       '<header class="op-top"><div class="op-brand"><b>CCD 2027</b><span>Chulalongkorn Case Discovery</span></div>' +
-      '<a class="op-ig" href="' + IG + '" target="_blank" rel="noopener">' + IG_ICON + '<span>@cu.case.discovery</span></a></header>' +
+      '<div class="op-topr"><button type="button" class="op-music" data-act="music" aria-pressed="false" aria-label="เปิดเพลงประกอบ" title="เปิดเพลงประกอบ"><span aria-hidden="true">♪</span></button>' +
+      '<a class="op-ig" href="' + IG + '" target="_blank" rel="noopener">' + IG_ICON + '<span>@cu.case.discovery</span></a></div></header>' +
       '<main class="op-main"><section class="op-show" data-mode="welcome"><div class="op-box">' +
       // one stage for the whole night, sized to fill the screen; everything else stands on it
       '<div class="op-win">' +
@@ -266,6 +270,67 @@
     });
   }
 
+  /* ---------- soft piano waltz, made in the browser (off until someone taps ♪) ---------- */
+  function createMusic() {
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+    var ctx = null, out, wet, timer = null, next = 0, step = 0, on = false, BEAT = 0.62;
+    // eight bars in F: chord voicing, bass root, and a melody note on each of the three beats
+    var BARS = [
+      [[57, 60, 65], 41, [72, 77, 81]], [[57, 62, 65], 38, [81, 79, 77]], [[58, 62, 65], 46, [74, 77, 82]], [[55, 60, 64], 48, [79, 76, 72]],
+      [[57, 60, 65], 41, [77, 81, 84]], [[57, 60, 64], 45, [84, 81, 76]], [[58, 62, 65], 46, [77, 74, 70]], [[55, 58, 64], 48, [79, 76, 72]]];
+    function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+    function setup() {
+      ctx = new AC(); out = ctx.createGain(); out.gain.value = 0.16;
+      var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600; out.connect(lp); lp.connect(ctx.destination);
+      var len = Math.floor(ctx.sampleRate * 2.2), ir = ctx.createBuffer(2, len, ctx.sampleRate);
+      for (var c = 0; c < 2; c++) { var d = ir.getChannelData(c); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+      var rev = ctx.createConvolver(); rev.buffer = ir; wet = ctx.createGain(); wet.gain.value = 0.32; wet.connect(rev); rev.connect(lp);
+    }
+    function key(m, t, dur, vol) {
+      [[1, 'sine', 1], [2, 'triangle', 0.22], [3, 'sine', 0.06]].forEach(function (p) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = p[1]; o.frequency.value = hz(m) * p[0];
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol * p[2], t + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(g); g.connect(out); g.connect(wet); o.start(t); o.stop(t + dur + 0.05);
+      });
+    }
+    function tick() {
+      while (next < ctx.currentTime + 0.5) {
+        var bar = BARS[Math.floor(step / 3) % BARS.length], beat = step % 3;
+        if (beat === 0) key(bar[1], next, 1.6, 0.42); else bar[0].forEach(function (m) { key(m, next, 0.9, 0.12); });
+        key(bar[2][beat], next, beat === 0 ? 1.5 : 1.0, 0.3);
+        next += BEAT; step++;
+      }
+    }
+    function start() {
+      if (!ctx) setup();
+      ctx.resume(); on = true; next = ctx.currentTime + 0.12;
+      if (!timer) timer = setInterval(tick, 120); tick();
+    }
+    function stop() { on = false; if (timer) { clearInterval(timer); timer = null; } if (ctx) ctx.suspend(); }
+    document.addEventListener('visibilitychange', function () {
+      if (!ctx || !on) return;
+      if (document.hidden) { clearInterval(timer); timer = null; ctx.suspend(); } else start();
+    });
+    return { toggle: function () { if (on) stop(); else start(); return on; } };
+  }
+
+  /* ---------- the counter (only when COUNTER is set) ---------- */
+  var counted = [];
+  function loadCounter() {
+    if (!COUNTER || document.querySelector('script[data-goatcounter]')) return;
+    var s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://' + COUNTER + '.goatcounter.com/count');
+    s.onload = function () { counted.splice(0).forEach(track); };
+    document.head.appendChild(s);
+  }
+  function track(name) {
+    if (!COUNTER) return;
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'quiz-' + name, title: name, event: true });
+    else counted.push(name);
+  }
+
   /* ---------- the app ---------- */
   function mountQuiz(root) {
     root.innerHTML = shellHTML();
@@ -311,6 +376,7 @@
       window.scrollTo(0, 0);
     }
     function startShow() {
+      track('start');
       mode('bow');                                                   // the showman bows in his spotlight…
       later(function () { mode('walk'); }, 1000);                    // …and walks off into the wings
       later(function () { view('show'); mode('open'); ui.innerHTML = ''; }, 2400); // the curtain opens…
@@ -326,7 +392,7 @@
       if (st.i < 9) { st.i++; showQ(1); dance(); } else submit();
     }
     function submit() {
-      st.res = analyze(st.answers); st.blob = null;
+      st.res = analyze(st.answers); st.blob = null; track('result-' + st.res.key);
       mode('exit');                                                // the act and the dancers leave the stage
       later(function () { mode('search'); panel.innerHTML = ''; msg.innerHTML = loadingHTML(); }, 900); // the curtain closes; a round spotlight searches it
       later(function () { mode('found'); }, 6300);                 // …and settles at centre stage
@@ -371,6 +437,8 @@
       catch (e) { say('คัดลอกไม่สำเร็จ ลองคัดลอกจากแถบที่อยู่แทนนะ'); }
     }
 
+    var music = null;
+    loadCounter();
     noteBox.innerHTML = notes(5, false);
     op.addEventListener('click', function (e) {
       if (e.target === modal) { closeModal(); return; }
@@ -385,8 +453,14 @@
       else if (a === 'peek') openModal(b.dataset.k);
       else if (a === 'cast') { var c = root.querySelector('#op-cast'); if (c) c.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
       else if (a === 'close') closeModal();
-      else if (a === 'save') save(b);
-      else if (a === 'share') share();
+      else if (a === 'save') { save(b); track('save-image'); }
+      else if (a === 'share') { share(); track('share'); }
+      else if (a === 'music') {
+        if (!music) music = createMusic();
+        if (!music) { say('เบราว์เซอร์นี้เล่นเพลงไม่ได้'); return; }
+        var playing = music.toggle(); b.setAttribute('aria-pressed', String(playing));
+        b.setAttribute('aria-label', playing ? 'ปิดเพลงประกอบ' : 'เปิดเพลงประกอบ'); b.title = b.getAttribute('aria-label');
+      }
       else if (a === 'copy') copy();
       else if (a === 'restart') showStart();
     });

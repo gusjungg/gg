@@ -20,6 +20,9 @@ root+=''.join(f'--font-{k}:{v};' for k,v in t['type']['families'].items())+'colo
 style=f'<style>{root}\nhtml,body{{margin:0}}body{{background:var(--midnight);color:var(--cream)}}\n{css}</style>'
 guard="<script>window.onerror=function(m,s,l){var q=document.getElementById('quiz');if(q&&!q.querySelector('.op'))q.innerHTML='<p style=\"padding:24px;font:16px sans-serif;color:#F8E5C2\">เปิดหน้านี้ไม่สำเร็จ: '+m+' (line '+l+')<br>ลองรีเฟรช หรือแคปหน้าจอนี้ส่งให้ทีมงาน</p>';};</script>"
 body=f'<div id="quiz"><p style="padding:24px;font:16px sans-serif;color:#F8E5C2;text-align:center">กำลังเปิดม่าน… ถ้าหน้านี้ค้าง ลองรีเฟรชอีกครั้ง</p></div>\n{guard}\n<script>{js}</script>\n<script>CCDOpera.mountQuiz(document.getElementById(\'quiz\'));</script>'
+import urllib.parse
+SITE='https://whoruinccdcasecomp.netlify.app/'  # change this if the site moves; link previews need the full address
+ICON='data:image/svg+xml,'+urllib.parse.quote(open(R+'art/meta/icon.svg').read().strip())
 desc='ตอบ 10 องก์ แล้วดูว่าในทีมแข่งเคส คุณคือ The Strategist, The Situation Analyst, The Financial Planner หรือ The Researcher — CCD 2027'
 open(OUT+'index.html','w').write(f'''<!doctype html>
 <html lang="th">
@@ -30,7 +33,17 @@ open(OUT+'index.html','w').write(f'''<!doctype html>
 <meta name="description" content="{desc}">
 <meta property="og:title" content="คุณคือใครบนเวทีเคสคอมพ์? · CCD 2027">
 <meta property="og:description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{SITE}">
+<meta property="og:image" content="{SITE}og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="เวทีโรงละคร CCD 2027 กับคำถาม คุณคือใครบนเวทีเคสคอมพ์?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE}og.jpg">
 <meta name="theme-color" content="#151249">
+<link rel="icon" href="{ICON}">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 {FONTS}
 {style}
 </head>
