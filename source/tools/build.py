@@ -3,13 +3,15 @@ R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+'/'
 OUT=os.path.join(R,'..')+'/'
 FONTS='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@500;600;700&family=Poppins:ital,wght@0,500;0,600;0,700;1,600;1,700&display=swap">'
 def uri(f): return 'data:image/webp;base64,'+base64.b64encode(open(R+'art/'+f,'rb').read()).decode()
-EL=['candelabra','rose','quill','flourish','ribbon','masq','glasses','piano','banner']
-geo=json.load(open(R+'art/geo.json'))
-art={'chars':{k:uri(f'p-{k}-lit.webp') for k in ['A','B','C','D']},
-     'dancers':{'balletman':uri('d-balletman.webp'),'ballerina':uri('p-ballerina-lit.webp'),'couple':uri('d-couple.webp'),'flapper':uri('d-flapper.webp')},
-     'intro':{'full':uri('intro-full.webp'),'empty':uri('intro-empty.webp'),'host':uri('host-poster.webp')},
-     'stage':uri('stage-bg.webp'),'velvet':uri('velvet.webp'),'geo':geo,
-     'el':{k:uri(f'e-{k}.webp') for k in EL}}
+V='v2/'
+art={'chars':{k:uri(V+f'char-{k}.webp') for k in 'ABCD'},
+     'tickets':{k:uri(V+f'ticket-{k}.webp') for k in 'ABCD'},
+     'dancers':{'ballerina':uri(V+'ballerina.webp'),'pianist':uri(V+'pianist.webp')},
+     'stage':{'open':uri(V+'stage-open.webp'),'curtainL':uri(V+'curtain-l.webp'),'curtainR':uri(V+'curtain-r.webp'),'frame':uri(V+'frame.webp')},
+     # the little stage from the host artwork; the host stands in its pool of light (percent of the stage box)
+     'mini':{'src':uri(V+'mini-stage.webp'),'w':856,'h':898,'hx':21.96,'hy':25.95,'hw':55.96},
+     'host':uri(V+'host.webp'),
+     'petals':[uri(V+f'petal-{j}.webp') for j in range(12)]}
 js=open(R+'src/app.js').read().replace('/*ART*/null',json.dumps(art)).replace('  /*CONTENT*/\n',open(R+'src/content.js').read())
 css=open(R+'src/bundle.css').read(); t=json.load(open(R+'src/tokens.json'))
 root=':root{'+''.join(f'--{c["name"]}:{c["value"]};' for c in t['color']['tokens'])
