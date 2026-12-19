@@ -239,7 +239,7 @@
       g.textAlign = 'center'; g.fillStyle = C.g2; g.font = 'italic 700 46px ' + PO; g.fillText('CCD Case Competition 2027', W / 2, 92);
       g.fillStyle = C.g4; g.font = '600 40px ' + TH; g.fillText('บทของฉันในทีมแข่งเคสคือ…', W / 2, 150);
       // the stage, cropped around the pool of light, with the member in it
-      var cx0 = 286, cw0 = 1100, k = W / cw0, top = 180, srcH = 846, sh = srcH * k;   // trim the back rows of seats to make room for the text
+      var cx0 = 286, cw0 = 1100, k = W / cw0, top = 176, srcH = 826, sh = srcH * k;   // trim the back rows of seats to make room for the text
       g.save(); rrect(g, 0, top, W, sh, 0); g.clip();
       g.drawImage(im[0], cx0, 0, cw0, srcH, 0, top, W, sh);
       var X = function (x) { return (x - cx0) * k; }, Y = function (y) { return top + y * k; };
@@ -253,7 +253,7 @@
         var pi = im[4 + (j % 3)]; g.save(); g.translate(p[0], p[1]); g.rotate(p[3] * Math.PI / 180); g.drawImage(pi, -p[2] / 2, -p[2] * pi.height / pi.width / 2, p[2], p[2] * pi.height / pi.width); g.restore();
       });
       // the member's own ticket, beside their name
-      var ty = top + sh + 26, tH = 540, tW = tH * im[3].width / im[3].height, tx = 64;
+      var ty = top + sh + 24, tH = 520, tW = tH * im[3].width / im[3].height, tx = 64;
       g.save(); g.translate(tx + tW / 2, ty + tH / 2); g.rotate(-3 * Math.PI / 180); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 30; g.shadowOffsetY = 12;
       g.drawImage(im[3], -tW / 2, -tH / 2, tW, tH); g.restore();
       var bx = tx + tW + 46, bw = W - bx - 56, y = ty + 34;
@@ -280,8 +280,17 @@
       g.font = '700 28px ' + TH; g.fillText('บทในโรงละคร', ox + pad + 30, oy + pad + 26);
       g.fillStyle = C.g4; g.font = '500 30px ' + TH; wrapThai(g, t.opera, ox + pad, oy + pad + 34 + 14 + 30, ow - pad * 2, 42);
       // footer, sized to always fit inside the picture
-      g.textAlign = 'center'; g.fillStyle = C.g2; fitFont(g, 'มาดูกันว่าคุณเป็นสายไหน · IG @cu.case.discovery', '500 {s}px ' + TH, 32, W - 120);
-      g.fillText('มาดูกันว่าคุณเป็นสายไหน · IG @cu.case.discovery', W / 2, H - 50);
+      // two centred lines with wide margins, so no phone's font can push the handle off the edge
+      g.textAlign = 'center'; g.fillStyle = C.g3; fitFont(g, 'มาดูกันว่าคุณเป็นสายไหน', '500 {s}px ' + TH, 28, W - 240);
+      g.fillText('มาดูกันว่าคุณเป็นสายไหน', W / 2, H - 96);
+      var ig = '@cu.case.discovery', is = 34, gap = 14;
+      fitFont(g, ig, '700 {s}px ' + PO, 36, W - 300);
+      var iw = g.measureText(ig).width, ix = (W - (is + gap + iw)) / 2, iy = H - 70;
+      g.strokeStyle = C.g2; g.lineWidth = 3.2;
+      rrect(g, ix, iy, is, is, 10); g.stroke();
+      g.beginPath(); g.arc(ix + is / 2, iy + is / 2, is * 0.24, 0, 7); g.stroke();
+      g.fillStyle = C.g2; g.beginPath(); g.arc(ix + is * 0.76, iy + is * 0.24, 2.4, 0, 7); g.fill();
+      g.textAlign = 'left'; g.fillText(ig, ix + is + gap, iy + is - 6);
       return new Promise(function (ok, no) { cv.toBlob(function (b) { b ? ok(b) : no(new Error('blob')); }, 'image/png'); });
     });
   }
