@@ -131,7 +131,7 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
 .op-slot{position:absolute;z-index:11;display:flex;flex-direction:column;justify-content:center;min-height:0;pointer-events:none;opacity:0;transition:opacity .5s}
 .op-slot > *{pointer-events:auto}
 .op-welcome{left:46%;width:42%;top:13%;bottom:16%}
-.op-panel{left:13%;width:74%;top:8%;bottom:51.6%;justify-content:flex-end;container-type:inline-size}
+.op-panel{left:13%;width:74%;top:6.5%;bottom:45.4%;justify-content:flex-end;container-type:inline-size}
 .op-msg{left:20%;width:60%;bottom:1.5%;height:15%}
 .op-show:is([data-mode="welcome"]) .op-welcome{opacity:1}
 .op-show[data-mode="quiz"] .op-panel{opacity:1}
@@ -190,11 +190,11 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
 .op-stars .now{fill:var(--crimson);animation:op-starpop 1.6s ease-in-out infinite}
 .op-count{font-size:13px;font-weight:700;color:var(--navy)}
 .op-story{margin:8px 0 10px}
-.op-setup,.op-q{margin:0;font-size:clamp(18px,1.75vw,26px);line-height:1.45;color:var(--navy)}
+.op-setup,.op-q{margin:0;font-size:clamp(18px,2vw,30px);line-height:1.45;color:var(--navy)}
 .op-role{display:inline-block;vertical-align:1px;margin-right:4px;padding:1px 10px;border-radius:var(--radius-pill);background:var(--navy);color:#FFD866;font-size:.74em;font-weight:700;line-height:1.6;white-space:nowrap}
-.op-q{font-weight:700;margin-top:4px;font-size:clamp(18px,1.75vw,26px);line-height:1.35;color:var(--wine)}
+.op-q{font-weight:700;margin-top:4px;font-size:clamp(18px,2vw,30px);line-height:1.35;color:var(--wine)}
 .op-opts{display:grid;grid-template-columns:1fr;gap:8px}
-.op-opt{appearance:none;display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:9px 12px;border-radius:12px;background:#fff;border:2px solid rgba(184,147,80,.45);color:var(--navy);font:inherit;font-size:14px;line-height:1.4;font-weight:500;cursor:pointer;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s;animation:op-optin .5s cubic-bezier(.2,.8,.2,1) calc(var(--i) * .07s + .12s) both}
+.op-opt{appearance:none;display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:9px 12px;border-radius:12px;background:#fff;border:2px solid rgba(184,147,80,.45);color:var(--navy);font:inherit;font-size:clamp(14px,1.1vw,17px);line-height:1.4;font-weight:500;cursor:pointer;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s;animation:op-optin .5s cubic-bezier(.2,.8,.2,1) calc(var(--i) * .07s + .12s) both}
 .op-opt:hover{border-color:var(--crimson);transform:translateY(-2px);box-shadow:0 6px 14px rgba(103,5,22,.14)}
 .op-opt[aria-pressed="true"]{background:var(--navy);color:var(--cream);border-color:var(--gold);box-shadow:0 0 0 3px rgba(227,181,127,.45),0 8px 18px rgba(21,18,73,.3);animation:op-chosen .45s ease-out both}
 .op-seat{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--crimson);color:var(--cream);font-weight:700;font-size:14px;line-height:1}
@@ -279,6 +279,29 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
 .tk-note b{color:var(--crimson)}
 .op-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
 .op-saved{margin-top:16px;text-align:center}
+/* the save bar: pinned to the bottom of the ticket pop-up, offering the ticket or the postcard */
+.op-savebar{position:sticky;bottom:8px;z-index:3;margin:18px auto 0;max-width:620px;padding:12px 14px 12px;border-radius:18px;background:linear-gradient(180deg,#2a2370,#1a1655);box-shadow:inset 0 0 0 2px var(--gold),0 -10px 30px rgba(10,8,30,.55),0 12px 30px rgba(0,0,0,.45);animation:op-saveup .7s cubic-bezier(.2,1.3,.4,1) 1s both}
+.op-savebar-t{margin:0 0 9px;text-align:center;font-weight:700;font-size:17px;color:#FFD866}
+.op-savebar-t span{display:inline-block;margin-left:6px;font-weight:500;font-size:13px;color:var(--sand)}
+.op-savebar-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.op-savepick{appearance:none;border:0;font:inherit;cursor:pointer;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:6px;align-items:center;text-align:left;padding:8px;border-radius:14px;background:var(--cream);color:var(--navy);box-shadow:0 4px 0 #B8862B;transition:transform .15s,box-shadow .15s}
+.op-savepick:hover{transform:translateY(-2px);box-shadow:0 6px 0 #B8862B}
+.op-savepick:active{transform:translateY(3px);box-shadow:0 1px 0 #B8862B}
+.op-savepick:disabled{opacity:.75;cursor:progress}
+.op-thumb{grid-row:1 / span 2;width:46px;height:70px;border-radius:7px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.op-thumb img{display:block;max-width:100%;max-height:100%}
+.op-thumb-tk img{transform:rotate(-4deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.op-thumb-pc{background:radial-gradient(circle at 50% 30%,#4a3f8f,var(--navy));box-shadow:inset 0 0 0 2px var(--gold)}
+.op-thumb-pc img{height:88%;max-height:none}
+.op-thumb-pc.real{background:none}
+.op-thumb-pc.real img{height:100%;width:100%;object-fit:cover}
+.op-savepick-l{display:flex;flex-direction:column;line-height:1.2}
+.op-savepick-l b{font-size:16px;color:var(--wine)}
+.op-savepick-l small{font-size:12px;color:#4b4672}
+.op-savepick-go{justify-self:start;padding:4px 14px;border-radius:var(--radius-pill);background:linear-gradient(180deg,#FFE27A,#FFC62E);color:var(--navy);font-weight:700;font-size:14px;box-shadow:0 2px 0 #B8862B}
+.op-savebar-h{margin:9px 0 0;text-align:center;font-size:12.5px;color:var(--sand)}
+@keyframes op-saveup{0%{opacity:0;transform:translateY(40px) scale(.94)}100%{opacity:1;transform:none}}
+@media (max-width:380px){ .op-savepick{grid-template-columns:1fr;justify-items:center;text-align:center} .op-thumb{grid-row:auto} .op-savepick-l{align-items:center} .op-savepick-go{justify-self:center} }
 .op-saved p{color:var(--sand);font-size:14px}
 .op-saved img{width:min(260px,70vw);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:block;margin:0 auto 12px}
 
@@ -340,10 +363,14 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
   .op-welcome{left:calc(50% - 50cqw + 14px);width:calc(100cqw - 28px);top:2.5%;bottom:auto;text-align:center}
   .op-welcome .op-intro-text{text-align:center;padding:16px 16px 18px}
   .op-welcome .op-w-title em{display:inline}
-  .op-panel{left:calc(50% - 50cqw + 8px);width:calc(100cqw - 16px);top:8px;bottom:34%;justify-content:center}
-  .op-bal{left:calc(50% - 50cqw - 2px) !important;top:auto !important;bottom:13%;height:23% !important;width:calc(23cqh * 268 / 332) !important}
-  .op-pia{left:calc(50% + 50cqw - 23cqh * 342 / 291 + 4px) !important;top:auto !important;bottom:15.4%;height:23% !important;width:calc(23cqh * 342 / 291) !important}
-  .op-cou{left:calc(50% - 26cqh * 266 / 332 / 2) !important;top:auto !important;bottom:12%;height:26% !important;width:calc(26cqh * 266 / 332) !important}
+  /* while you answer, the stage moves in a little: the seats drop out of view and the performers stand on the floor,
+     each sized by --ph (one performer's height), and the act always ends above the couple's heads */
+  .op-win{--ph:min(22cqh, 34cqw);transition:width 1.3s cubic-bezier(.4,0,.2,1),transform 1.3s cubic-bezier(.4,0,.2,1)}
+  .op-show:is([data-mode="open"],[data-mode="quiz"],[data-mode="exit"]) .op-win{width:max(112cqw, calc(112cqh * 1672 / 941));transform:translate(-50%, calc(-50% + 6cqh))}
+  .op-panel{left:calc(50% - 50cqw + 8px);width:calc(100cqw - 16px);top:8px;bottom:calc(16cqh + var(--ph) * 1.14 + 6px);justify-content:center}
+  .op-bal{left:calc(50% - 50cqw - 4px) !important;top:auto !important;bottom:15cqh;height:var(--ph) !important;width:calc(var(--ph) * 268 / 332) !important}
+  .op-cou{left:calc(50% - var(--ph) * 1.14 * .8 / 2 + 4px) !important;top:auto !important;bottom:14.5cqh;height:calc(var(--ph) * 1.14) !important;width:calc(var(--ph) * 1.14 * .8) !important}
+  .op-pia{left:calc(50% + 50cqw - var(--ph) * 342 / 291 * .88) !important;top:auto !important;bottom:16.5cqh;height:var(--ph) !important;width:calc(var(--ph) * 342 / 291) !important}
   .op-msg{left:calc(50% - 50cqw + 10px);width:calc(100cqw - 20px)}
   .op[data-view="result"] .op-msg{left:calc(50% - 50cqw + 10px);width:calc(100cqw - 20px);top:10px;bottom:auto}
   .op-searcher{width:min(60cqw, 36cqh)}
@@ -359,9 +386,9 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
   .op-brand span{display:none}
   .op-ig{font-size:14px;padding:6px 12px}
   .op-qcard{padding:10px 12px 10px}
-  .op-setup{font-size:17.5px;line-height:1.4}
-  .op-q{font-size:17.5px;line-height:1.35}
-  .op-opt{font-size:13.5px;padding:7px 10px}
+  .op-setup{font-size:16px;line-height:1.4}
+  .op-q{font-size:16px;line-height:1.35}
+  .op-opt{font-size:13px;padding:6px 10px}
   .op-seat{width:24px;height:24px;font-size:13px}
   .op-term{display:none}
   .op-nav{width:100%}
@@ -432,24 +459,17 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
   .op-host{transform:translateX(-50%) !important}
 }
 .op-nw{white-space:nowrap}
-@container opbox (min-aspect-ratio:3/5) and (max-aspect-ratio:6/5){ .op-panel{bottom:24%} }
 .tk-card .tk-note{margin-top:12px}
 
-/* tall phones: three performers share the floor, so they stand a little smaller and the piano peeks in from the wing */
-@container opbox (max-aspect-ratio:3/5){
-  .op-bal{height:20% !important;width:calc(20cqh * 268 / 332) !important;left:calc(50% - 50cqw - 6px) !important}
-  .op-cou{height:22.5% !important;width:calc(22.5cqh * 266 / 332) !important;left:calc(50% - 22.5cqh * 266 / 332 / 2 + 6px) !important;bottom:12%}
-  .op-pia{height:20% !important;width:calc(20cqh * 342 / 291) !important;left:calc(50% + 50cqw - 20cqh * 342 / 291 * .8) !important}
-}
 
 /* short upright phones (iPhone SE and similar): a tighter act so it fits without scrolling */
 @container opbox (max-aspect-ratio:6/5) and (max-height:600px){
-  .op-panel{bottom:21%}
+  .op-win{--ph:min(19cqh, 34cqw)}
   .op-qcard{padding:9px 11px}
   .op-stars{display:none}
   .op-story{margin:6px 0 8px}
-  .op-setup{font-size:16px;line-height:1.35}
-  .op-q{font-size:16px;line-height:1.3}
+  .op-setup{font-size:15px;line-height:1.35}
+  .op-q{font-size:15px;line-height:1.3}
   .op-opts{gap:6px}
   .op-opt{font-size:12.5px;line-height:1.3;padding:6px 9px}
   .op-seat{width:22px;height:22px;font-size:12px}
@@ -516,7 +536,7 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
   // the stage artwork is 1672 × 941; its floor runs from y≈745 to the gold edge at y≈828
   var SW = 1672, SH = 941;
   // the dancers stand at 85% of their size in the artwork, at the same spots, so the act fits between them
-  var BAL = { x: 78, y: 487, w: 268, h: 332 }, PIA = { x: 1191, y: 505, w: 342, h: 291 }, COU = { x: 670, y: 455, w: 288, h: 360 };
+  var BAL = { x: 105, y: 553, w: 214, h: 266 }, PIA = { x: 1225, y: 563, w: 274, h: 233 }, COU = { x: 699, y: 527, w: 230, h: 288 };
   var STAR = { x: 814, y: 803, h: 520 };          // the member stands in the pool of light
   var CUR = { w: 837, h: 800 };                     // each half of the front curtain
 
@@ -562,46 +582,46 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
   // each option: [type, text]; order is mixed so position never gives the type away
   // each act is a moment in the life of our theatre; each answer is [type, text] in a mixed order
   var QUESTIONS = [
-    { scene: 'ม่านแรกของปัญหา', role: 'ทีมบริหารโรงละคร', setup: 'ตั๋วการแสดงรอบใหม่ขายได้แค่ครึ่งโรง เจ้าของโรงละครเลยเรียกคุณเข้าไปคุยเป็นคนแรก…',
-      q: 'ก่อนเสนอทางแก้ คุณจะเริ่มจากอะไร?',
-      opts: [['C', 'ไล่ดูว่าช่วงนี้มีอะไรเปลี่ยนไปบ้าง ทั้งในโรงละครและเมืองรอบๆ'], ['D', 'ไปถามคนดูจริงๆ ว่าทำไมถึงไม่มาดู'], ['A', 'ดูว่าแต่ละรอบใช้เงินเท่าไหร่ และขาดทุนไปแล้วแค่ไหน'], ['B', 'คิดก่อนว่าอีกหนึ่งปี โรงละครนี้ควรเป็นที่แบบไหน']],
-      term: ['Situation Analysis (SA)', 'การวิเคราะห์สถานการณ์ ดูว่าองค์กรยืนอยู่ตรงไหน ตลาดเป็นยังไง คู่แข่งคือใคร ก่อนจะเสนอทางแก้'] },
-    { scene: 'ซ้อมใหญ่ชุลมุน', role: 'ผู้ช่วยผู้กำกับ', setup: 'สองคืนก่อนเปิดแสดง นักแสดงนำกับผู้กำกับเถียงกันว่าจะเปลี่ยนตอนจบไหม แล้วหันมาให้คุณช่วยตัดสิน…',
-      q: 'คุณจะช่วยหาข้อสรุปอย่างไร?',
-      opts: [['B', 'ชวนทุกคนกลับมาดูว่าตอนจบแบบไหนพาเรื่องไปถึงเป้าหมาย'], ['A', 'ถามว่าถ้าเปลี่ยนตอนนี้ ต้องเพิ่มเวลาซ้อมและค่าใช้จ่ายเท่าไหร่'], ['D', 'เปิดบทวิจารณ์ละครเรื่องคล้ายๆ กันให้ดูว่าคนดูชอบแบบไหน'], ['C', 'ฟังเหตุผลของทั้งสองฝั่งให้ครบ ก่อนสรุปว่าปัญหาจริงคืออะไร']],
-      term: ['Problem Statement', 'ประโยคเดียวที่บอกว่าปัญหาจริงๆ ที่ต้องแก้คืออะไร ช่วยให้ทั้งทีมคุยเรื่องเดียวกัน'] },
-    { scene: 'ห้องแต่งตัวหลังเวที', role: 'นักแสดงในเรื่อง', setup: 'อีกยี่สิบนาทีจะถึงคิวขึ้นเวทีของคุณ แต่งตัวเสร็จแล้ว เหลือแค่นั่งรอหน้ากระจก…',
-      q: 'ระหว่างรอคิว คุณหยิบอะไรขึ้นมาทำ?',
-      opts: [['D', 'อ่านสูจิบัตรและประวัติของละครเรื่องนี้จนจบ'], ['B', 'ร่างไอเดียว่าการแสดงรอบหน้าควรปรับอะไร'], ['C', 'สังเกตว่าหลังเวทีวันนี้มีอะไรติดขัด แล้วจดไว้'], ['A', 'นับดูว่าชุดและของประกอบฉากจะพอใช้ถึงรอบสุดท้ายไหม หรือต้องซื้อเพิ่มเท่าไหร่']],
-      term: ['Hypothesis-driven', 'ตั้งสมมติฐานก่อนว่าคำตอบน่าจะเป็นอะไร แล้วค่อยหาข้อมูลมาพิสูจน์ เร็วกว่าการขุดทุกอย่าง'] },
-    { scene: 'คืนก่อนรอบปฐมทัศน์', role: 'ทีมผู้สร้างละคร', setup: 'ตีสอง โรงละครเงียบกริบ พรุ่งนี้คือรอบแรกของละครที่คุณกับทีมช่วยกันสร้างขึ้นมา…',
-      q: 'คืนนี้คุณยังไม่ยอมกลับบ้าน เพราะกำลัง…',
-      opts: [['A', 'เช็กว่าถ้าคนดูมาน้อยกว่าที่คิด เรายังไปต่อได้ไหม'], ['C', 'ไล่ดูทุกจุดที่อาจพลาดระหว่างการแสดงพรุ่งนี้'], ['B', 'ขัดฉากเปิดให้คมที่สุด เพราะมันจะกำหนดทั้งเรื่อง'], ['D', 'หาข้อมูลว่าคนดูกลุ่มไหนจะมาพรุ่งนี้ และพวกเขาชอบอะไร']],
-      term: ['Sensitivity Analysis', 'ลองเปลี่ยนสมมติฐานทีละตัว แล้วดูว่าผลลัพธ์ยังรอดไหม ช่วยให้แผนทนต่อเรื่องไม่คาดฝัน'] },
-    { scene: 'บทพูดประจำตัว', role: 'สมาชิกในคณะ', setup: 'ทุกคนในคณะ ทั้งนักแสดงและทีมงาน มีประโยคติดปากที่คนอื่นจำได้ รวมทั้งคุณด้วย…',
-      q: 'ประโยคที่คุณพูดบ่อยที่สุดในห้องซ้อมคือ…',
-      opts: [['C', '"เดี๋ยวนะ ตอนนี้เกิดอะไรขึ้นบนเวทีกันแน่?"'], ['D', '"อันนี้มีที่มาไหม?"'], ['B', '"แล้วฉากสุดท้าย เราอยากให้คนดูรู้สึกอะไร?"'], ['A', '"ฉากนี้คุ้มกับเงินที่ลงไปไหมนะ?"']],
-      term: ['So What?', 'คำถามที่บังคับให้ข้อมูลทุกชิ้นนำไปสู่ insight หรือข้อเสนอ ไม่ใช่แค่ข้อเท็จจริงลอยๆ'] },
-    { scene: 'แขกคนสำคัญหลังม่าน', role: 'ตัวแทนของคณะ', setup: 'ผู้สนับสนุนรายใหญ่มาหลังเวที เขากำลังตัดสินใจว่าจะลงเงินกับรอบหน้าไหม และคุณได้รับมอบหมายให้คุยกับเขา…',
-      q: 'เขาถามว่า “ทำไมผมควรลงเงินกับพวกคุณ?” คุณจะตอบเน้นเรื่องไหน?',
-      opts: [['B', 'เล่าว่าทำไมเราถึงเลือกทิศทางนี้ แทนทางอื่น'], ['D', 'ข้อมูลและตัวอย่างจากโรงละครอื่นที่ทำแบบนี้แล้วได้ผล'], ['C', 'ชี้ให้เห็นว่าสิ่งที่เราแก้คือต้นเหตุจริงๆ ของปัญหา'], ['A', 'แสดงให้เห็นว่าเงินที่เขาลงจะคืนทุนเมื่อไหร่']],
-      term: ['Appendix', 'สไลด์สำรองท้ายเด็ค ไม่ได้โชว์ตอนพรีเซนต์ แต่ช่วยชีวิตตอนเจอคำถามเชิงลึก'] },
-    { scene: 'คณะละครเร่', role: 'สมาชิกในคณะ', setup: 'คณะของคุณจะออกเดินทางไปแสดงต่างเมืองหนึ่งเดือน ทุกคนต้องแบ่งหน้าที่กันดูแล…',
-      q: 'คุณขออาสารับหน้าที่ไหน?',
-      opts: [['A', 'ดูแลเสบียงและงบเดินทางให้พอตลอดทาง'], ['B', 'เลือกเส้นทางและเมืองที่จะไปแสดง'], ['D', 'ศึกษาว่าคนดูแต่ละเมืองชอบละครแบบไหน'], ['C', 'คอยดูสภาพอากาศ สภาพถนน และอุปสรรคที่อาจเจอข้างหน้า']],
-      term: ['Workstream', 'การแบ่งงานในทีมเป็นสายๆ ให้แต่ละคนรับผิดชอบชัดเจน แล้วนำมาต่อกันเป็นเรื่องเดียว'] },
-    { scene: 'เสียงปรบมือ', role: 'สมาชิกในคณะ', setup: 'ละครที่ทุกคนเตรียมกันมาหลายเดือนจบลง ม่านปิดพร้อมเสียงปรบมือดังกึกก้อง…',
-      q: 'ในส่วนที่คุณรับผิดชอบ สิ่งที่คุณภูมิใจที่สุดคือ…',
-      opts: [['D', 'ข้อมูลที่หามาได้ ทำให้ทั้งคณะเข้าใจคนดูจริงๆ'], ['A', 'การแสดงที่ทั้งยิ่งใหญ่และไม่เกินงบเลยสักบาท'], ['C', 'ตอนที่เห็นจุดพลาดหลังเวทีได้ก่อนมันจะเกิดขึ้นจริง'], ['B', 'ไอเดียฉากจบที่ไม่มีใครเคยคิดมาก่อน']],
-      term: ['Feasibility', 'ความเป็นไปได้ของแผน ทั้งเรื่องเงิน คน เวลา และทรัพยากร กรรมการมักถามว่า "ทำได้จริงไหม?"'] },
-    { scene: 'เยือนโรงละครต่างเมือง', role: 'แขกผู้มาชมละคร', setup: 'วันนี้คุณไปชมละครที่โรงละครชื่อดังอีกแห่งพร้อมเพื่อนในคณะ ทันทีที่ก้าวเข้าไปในโถง…',
-      q: 'สิ่งแรกที่คุณสังเกตเห็นเกี่ยวกับโรงละครแห่งนี้คืออะไร?',
-      opts: [['C', 'ทุกอย่างทั้งหน้าโรงและหลังเวทีลื่นไหลแค่ไหน มีจุดไหนติดขัด'], ['A', 'ราคาตั๋วกับจำนวนคนดู แล้วเดาว่าที่นี่ทำกำไรได้ดีไหม'], ['B', 'จุดเด่นที่ทำให้ที่นี่ต่างจากโรงอื่น และเขาน่าจะไปทางไหนต่อ'], ['D', 'ประวัติของโรงละคร และรีวิวที่คนดูพูดถึงที่นี่']],
-      term: ['Benchmarking', 'การเทียบตัวเองกับองค์กรอื่นที่ทำได้ดี เพื่อดูว่าเราควรเรียนรู้หรือปรับตรงไหน'] },
-    { scene: 'ม่านสุดท้าย', role: 'สมาชิกในคณะ', setup: 'คืนรอบสุดท้าย คุณป่วยกะทันหันจนไปไม่ได้ เพื่อนในคณะต้องแสดงกันเองโดยไม่มีคุณ…',
-      q: 'คุณคิดว่าคืนนั้นคณะจะขาดอะไรไปมากที่สุด?',
-      opts: [['B', 'คนที่บอกได้ว่าการแสดงควรไปทางไหน'], ['C', 'คนที่เห็นปัญหาที่กำลังก่อตัวอยู่หลังเวที'], ['D', 'คนที่ตอบได้ว่าสิ่งที่ทำอยู่มีข้อมูลอะไรรองรับ'], ['A', 'คนที่รู้ว่ารอบนี้คุ้มทุนหรือเปล่า']],
-      term: ['Implementation Plan', 'แผนลงมือจริงว่าใครทำอะไร เมื่อไหร่ ใช้งบเท่าไหร่ คำตอบของคำถาม "ทำได้จริงไหม?"'] }
+    { scene: 'ม่านแรกของปัญหา', role: 'ทีมบริหารโรงละคร', setup: 'ตั๋วรอบใหม่ขายได้แค่ครึ่งโรง แล้วเจ้าของโรงก็หันมาถามคุณ…',
+      q: 'คุณจะเริ่มจากตรงไหนก่อน?',
+      opts: [['C', 'ดูก่อนว่าช่วงนี้มีอะไรเปลี่ยนไป'], ['D', 'ไปถามคนดูตรงๆ ว่าทำไมไม่มา'], ['A', 'เปิดบัญชีดูว่าเสียเงินไปเท่าไหร่แล้ว'], ['B', 'คิดก่อนว่าอีกปีอยากให้โรงนี้เป็นแบบไหน']],
+      term: ['Situation Analysis', 'ดูให้ออกก่อนว่าตอนนี้เรายืนอยู่ตรงไหน ตลาดเป็นยังไง คู่แข่งคือใคร'] },
+    { scene: 'ซ้อมใหญ่ชุลมุน', role: 'ผู้ช่วยผู้กำกับ', setup: 'นักแสดงนำกับผู้กำกับเถียงกันเรื่องตอนจบ แล้วทั้งคู่ก็หันมามองคุณ…',
+      q: 'คุณจะช่วยยังไง?',
+      opts: [['B', 'ชวนดูว่าตอนจบไหนพาเรื่องไปถึงเป้า'], ['A', 'ถามว่าถ้าเปลี่ยนตอนนี้ ต้องจ่ายเพิ่มเท่าไหร่'], ['D', 'หาละครคล้ายๆ กันมาดูว่าคนชอบแบบไหน'], ['C', 'ฟังทั้งสองฝั่งให้จบ แล้วหาว่าติดตรงไหนจริงๆ']],
+      term: ['Problem Statement', 'ประโยคเดียวที่บอกว่าปัญหาจริงๆ คืออะไร ให้ทั้งทีมคุยเรื่องเดียวกัน'] },
+    { scene: 'ห้องแต่งตัวหลังเวที', role: 'นักแสดงในเรื่อง', setup: 'อีก 20 นาทีจะถึงคิวคุณ แต่งตัวเสร็จแล้ว นั่งรออยู่หน้ากระจก…',
+      q: 'ระหว่างรอ คุณทำอะไร?',
+      opts: [['D', 'อ่านสูจิบัตรกับประวัติของละครเรื่องนี้'], ['B', 'จดไอเดียว่ารอบหน้าควรปรับอะไร'], ['C', 'สังเกตว่าหลังเวทีวันนี้มีอะไรติดขัด'], ['A', 'เช็กว่าชุดกับของประกอบฉากพอถึงรอบสุดท้ายไหม']],
+      term: ['Hypothesis-driven', 'เดาคำตอบไว้ก่อน แล้วค่อยหาข้อมูลมาพิสูจน์ เร็วกว่าขุดทุกอย่าง'] },
+    { scene: 'คืนก่อนรอบปฐมทัศน์', role: 'ทีมผู้สร้างละคร', setup: 'ตีสองแล้ว โรงเงียบกริบ พรุ่งนี้คือรอบแรก…',
+      q: 'อะไรทำให้คุณยังไม่กลับบ้าน?',
+      opts: [['A', 'คิดเผื่อว่าถ้าคนมาน้อย เรายังไปต่อไหวไหม'], ['C', 'ไล่ดูทุกจุดที่อาจพลาดพรุ่งนี้'], ['B', 'ขัดฉากเปิดให้คม เพราะมันกำหนดทั้งเรื่อง'], ['D', 'หาข้อมูลว่าคนดูพรุ่งนี้เป็นใคร ชอบอะไร']],
+      term: ['Sensitivity Analysis', 'ลองเปลี่ยนตัวเลขทีละตัว ดูว่าแผนยังรอดไหม'] },
+    { scene: 'บทพูดประจำตัว', role: 'สมาชิกในคณะ', setup: 'ทุกคนในคณะมีประโยคติดปาก ของคุณก็มี…',
+      q: 'ประโยคไหนที่เพื่อนได้ยินจากคุณบ่อยสุด?',
+      opts: [['C', '"เดี๋ยวนะ ตอนนี้เกิดอะไรขึ้นกันแน่?"'], ['D', '"อันนี้มีที่มาไหม?"'], ['B', '"ฉากสุดท้าย อยากให้คนดูรู้สึกอะไร?"'], ['A', '"ฉากนี้คุ้มเงินไหมนะ?"']],
+      term: ['So What?', 'ข้อมูลทุกชิ้นต้องพาไปสู่ข้อสรุป ไม่ใช่แค่ข้อเท็จจริงลอยๆ'] },
+    { scene: 'แขกคนสำคัญหลังม่าน', role: 'ตัวแทนของคณะ', setup: 'ผู้สนับสนุนรายใหญ่เดินมาหลังเวที แล้วถามคุณตรงๆ…',
+      q: '“ทำไมผมควรลงเงินกับพวกคุณ?” คุณตอบว่า…',
+      opts: [['B', 'เล่าว่าทำไมเราเลือกทางนี้ ไม่ใช่ทางอื่น'], ['D', 'ยกตัวอย่างโรงอื่นที่ทำแบบนี้แล้วได้ผล'], ['C', 'ชี้ว่าเราแก้ที่ต้นเหตุของปัญหาจริงๆ'], ['A', 'บอกว่าเงินที่ลงจะคืนทุนเมื่อไหร่']],
+      term: ['Appendix', 'สไลด์สำรองท้ายเด็ค ไม่ได้โชว์ แต่ช่วยชีวิตตอนโดนถามลึก'] },
+    { scene: 'คณะละครเร่', role: 'สมาชิกในคณะ', setup: 'คณะได้ไปแสดงต่างเมืองหนึ่งเดือน ทุกคนต้องแบ่งหน้าที่กัน…',
+      q: 'คุณขอรับหน้าที่ไหน?',
+      opts: [['A', 'ดูแลเสบียงและงบให้พอตลอดทาง'], ['B', 'เลือกเส้นทางและเมืองที่จะไป'], ['D', 'ศึกษาว่าคนแต่ละเมืองชอบละครแบบไหน'], ['C', 'คอยดูอากาศ ถนน และอุปสรรคข้างหน้า']],
+      term: ['Workstream', 'แบ่งงานเป็นสายๆ ให้แต่ละคนรับผิดชอบชัด แล้วนำมาต่อกัน'] },
+    { scene: 'เสียงปรบมือ', role: 'สมาชิกในคณะ', setup: 'ม่านปิดลงพร้อมเสียงปรบมือดังลั่นโรง…',
+      q: 'เรื่องไหนที่คุณภูมิใจที่สุดคืนนี้?',
+      opts: [['D', 'ข้อมูลที่หามา ทำให้ทุกคนเข้าใจคนดูจริงๆ'], ['A', 'งานออกมาอลังการ แต่ไม่เกินงบสักบาท'], ['C', 'เห็นจุดพลาดหลังเวทีก่อนมันจะเกิด'], ['B', 'ไอเดียฉากจบที่ไม่มีใครคิดมาก่อน']],
+      term: ['Feasibility', 'แผนทำได้จริงไหม ทั้งเรื่องเงิน คน และเวลา'] },
+    { scene: 'เยือนโรงละครต่างเมือง', role: 'แขกผู้มาชมละคร', setup: 'วันหยุดนี้คุณไปดูละครที่โรงดังอีกแห่ง พอก้าวเข้าโถง…',
+      q: 'คุณสังเกตอะไรก่อน?',
+      opts: [['C', 'ทุกอย่างลื่นไหลไหม มีจุดไหนติดขัด'], ['A', 'ราคาตั๋วกับจำนวนคน แล้วเดาว่ากำไรไหม'], ['B', 'อะไรทำให้ที่นี่ต่างจากโรงอื่น'], ['D', 'ประวัติของโรง กับรีวิวที่คนพูดถึง']],
+      term: ['Benchmarking', 'เทียบกับคนที่ทำได้ดี แล้วดูว่าเราควรปรับตรงไหน'] },
+    { scene: 'ม่านสุดท้าย', role: 'สมาชิกในคณะ', setup: 'คืนรอบสุดท้าย คุณป่วยกะทันหันจนไปไม่ได้…',
+      q: 'คุณว่าคืนนั้นคณะจะขาดอะไรมากที่สุด?',
+      opts: [['B', 'คนที่บอกว่าการแสดงควรไปทางไหน'], ['C', 'คนที่เห็นปัญหาหลังเวทีก่อนใคร'], ['D', 'คนที่ตอบได้ว่าทำไมเราทำแบบนี้'], ['A', 'คนที่รู้ว่ารอบนี้คุ้มทุนไหม']],
+      term: ['Implementation Plan', 'ใครทำอะไร เมื่อไหร่ ใช้งบเท่าไหร่ ให้แผนเกิดขึ้นได้จริง'] }
   ];
 
   /* ---------- logic ---------- */
@@ -758,17 +778,29 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
       '<button type="button" class="op-btn op-btn-ghost-light" data-act="cast">ดูตัวละครอื่น ↓</button></div></div>';
   }
 
+  // pops up with the ticket: two pictures to keep, each saved with one tap
+  function saveBarHTML(key) {
+    var touch = window.matchMedia && matchMedia('(pointer:coarse)').matches;
+    return '<div class="op-savebar" role="group" aria-label="บันทึกรูป">' +
+      '<p class="op-savebar-t">เก็บรูปไว้ได้ 2 แบบ <span>เลือกแบบที่ชอบ</span></p>' +
+      '<div class="op-savebar-row">' +
+      '<button type="button" class="op-savepick" data-act="save" data-kind="ticket"><span class="op-thumb op-thumb-tk"><img src="' + ART.tickets[key] + '" alt=""></span>' +
+      '<span class="op-savepick-l"><b>ตั๋ว</b><small>แค่ตั๋ว</small></span><span class="op-savepick-go">บันทึก</span></button>' +
+      '<button type="button" class="op-savepick" data-act="save" data-kind="card"><span class="op-thumb op-thumb-pc"><img src="' + ART.chars[key] + '" alt=""></span>' +
+      '<span class="op-savepick-l"><b>โปสการ์ด</b><small>มีรายละเอียดบท</small></span><span class="op-savepick-go">บันทึก</span></button>' +
+      '</div><p class="op-savebar-h">' + (touch ? 'กดแล้วเลือก “บันทึกรูปภาพ” รูปจะเข้าอัลบั้มรูปทันที' : 'กดแล้วไฟล์ PNG จะดาวน์โหลดลงเครื่อง') + '</p></div>';
+  }
+
   function modalHTML(key, res) {
     var mine = res && res.key === key;
     return '<div class="op-modal-inner">' +
       '<button type="button" class="op-x" data-act="close" aria-label="ปิด">×</button>' +
       '<p class="op-kicker">' + (mine ? 'ตั๋วของคุณมาแล้ว!' : 'ตั๋วของ ' + TYPES[key].en) + '</p>' + ticketHTML(key, res) +
       (mine ? '<div class="op-actions">' +
-        '<button type="button" class="op-btn op-btn-primary" data-act="save">บันทึกเป็นรูป PNG</button>' +
         (navigator.share ? '<button type="button" class="op-btn op-btn-light" data-act="share">แชร์</button>' : '<button type="button" class="op-btn op-btn-light" data-act="copy">คัดลอกลิงก์</button>') +
         '<a class="op-btn op-btn-gold" href="' + IG + '" target="_blank" rel="noopener">' + IG_ICON + ' @cu.case.discovery</a>' +
         '<button type="button" class="op-btn op-btn-replay" data-act="restart">' + REPLAY_ICON + ' เล่นอีกครั้ง</button></div>' +
-        '<div class="op-saved" hidden></div>' : '<div class="op-actions"><button type="button" class="op-btn op-btn-light" data-act="close">กลับ</button></div>') +
+        '<div class="op-saved" hidden></div>' + saveBarHTML(key) : '<div class="op-actions"><button type="button" class="op-btn op-btn-light" data-act="close">กลับ</button></div>') +
       '</div>';
   }
 
@@ -819,20 +851,68 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
   }
   function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
   var TH = '"Sukhumvit Set", "Noto Sans Thai", sans-serif', PO = 'Poppins, "Sukhumvit Set", "Noto Sans Thai", sans-serif';
+  // the night sky both pictures share
+  function paintSky(g, W, H) {
+    var bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, C.n2); bg.addColorStop(1, C.n1);
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    var sr = rand(42); g.fillStyle = C.g4;
+    for (var i = 0; i < 90; i++) { g.globalAlpha = 0.25 + sr() * 0.6; g.beginPath(); g.arc(sr() * W, sr() * H, 0.8 + sr() * 2, 0, 7); g.fill(); }
+    g.globalAlpha = 1;
+  }
+  // two centred lines with wide margins, so no phone's font can push the IG handle off the edge
+  function paintFooter(g, W, H) {
+    g.textAlign = 'center'; g.fillStyle = C.g3; fitFont(g, 'มาดูกันว่าคุณเป็นสายไหน', '500 {s}px ' + TH, 28, W - 240);
+    g.fillText('มาดูกันว่าคุณเป็นสายไหน', W / 2, H - 96);
+    var ig = '@cu.case.discovery', is = 34, gap = 14;
+    fitFont(g, ig, '700 {s}px ' + PO, 36, W - 300);
+    var iw = g.measureText(ig).width, ix = (W - (is + gap + iw)) / 2, iy = H - 70;
+    g.strokeStyle = C.g2; g.lineWidth = 3.2;
+    rrect(g, ix, iy, is, is, 10); g.stroke();
+    g.beginPath(); g.arc(ix + is / 2, iy + is / 2, is * 0.24, 0, 7); g.stroke();
+    g.fillStyle = C.g2; g.beginPath(); g.arc(ix + is * 0.76, iy + is * 0.24, 2.4, 0, 7); g.fill();
+    g.textAlign = 'left'; g.fillText(ig, ix + is + gap, iy + is - 6);
+  }
+  function fontsReady() {
+    var fonts = ['italic 700 64px Poppins', '700 46px Poppins', '600 40px Poppins', '700 52px "Noto Sans Thai"', '500 32px "Noto Sans Thai"'];
+    return document.fonts ? Promise.all(fonts.map(function (f) { return document.fonts.load(f, 'Aกข'); })).catch(function () {}) : Promise.resolve();
+  }
+  function toPng(cv) { return new Promise(function (ok, no) { cv.toBlob(function (b) { b ? ok(b) : no(new Error('blob')); }, 'image/png'); }); }
+
+  // picture 1 of 2: just the ticket, big, under a soft spotlight (story size)
+  function makeTicketImage(res) {
+    var W = 1080, H = 1920;
+    return fontsReady().then(function () {
+      return Promise.all([loadImg(ART.tickets[res.key]), loadImg(ART.petals[0]), loadImg(ART.petals[3]), loadImg(ART.petals[6])]);
+    }).then(function (im) {
+      var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      var g = cv.getContext('2d'); g.imageSmoothingQuality = 'high';
+      paintSky(g, W, H);
+      var glow = g.createRadialGradient(W / 2, 960, 40, W / 2, 960, 720);
+      glow.addColorStop(0, 'rgba(255,214,140,.38)'); glow.addColorStop(1, 'rgba(255,214,140,0)');
+      g.fillStyle = glow; g.fillRect(0, 0, W, H);
+      g.textAlign = 'center'; g.fillStyle = C.g2; g.font = 'italic 700 50px ' + PO; g.fillText('CCD Case Competition 2027', W / 2, 118);
+      g.fillStyle = C.g4; g.font = '600 40px ' + TH; g.fillText('ตั๋วของฉันในทีมแข่งเคส', W / 2, 180);
+      var tH = 1360, tW = tH * im[0].width / im[0].height;
+      g.save(); g.translate(W / 2, 1000); g.rotate(-2.5 * Math.PI / 180);
+      g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 50; g.shadowOffsetY = 20;
+      g.drawImage(im[0], -tW / 2, -tH / 2, tW, tH); g.restore();
+      [[150, 420, 80, -20], [940, 330, 64, 30], [960, 1560, 56, 60], [110, 1500, 48, 10], [1000, 900, 40, -40]].forEach(function (p, j) {
+        var pi = im[1 + (j % 3)]; g.save(); g.translate(p[0], p[1]); g.rotate(p[3] * Math.PI / 180); g.drawImage(pi, -p[2] / 2, -p[2] * pi.height / pi.width / 2, p[2], p[2] * pi.height / pi.width); g.restore();
+      });
+      paintFooter(g, W, H);
+      return toPng(cv);
+    });
+  }
+
+  // picture 2 of 2: the postcard, with the stage and every detail of the role
   function makeImage(res) {
     var t = TYPES[res.key], W = 1080, H = 1920;
-    var fonts = ['italic 700 64px Poppins', '700 46px Poppins', '600 40px Poppins', '700 52px "Noto Sans Thai"', '500 32px "Noto Sans Thai"'];
-    var ready = document.fonts ? Promise.all(fonts.map(function (f) { return document.fonts.load(f, 'Aกข'); })).catch(function () {}) : Promise.resolve();
-    return ready.then(function () {
+    return fontsReady().then(function () {
       return Promise.all([loadImg(ART.stage.open), loadImg(ART.stage.frame), loadImg(ART.chars[res.key]), loadImg(ART.tickets[res.key]), loadImg(ART.petals[0]), loadImg(ART.petals[3]), loadImg(ART.petals[6])]);
     }).then(function (im) {
       var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
       var g = cv.getContext('2d');
-      var bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, C.n2); bg.addColorStop(1, C.n1);
-      g.fillStyle = bg; g.fillRect(0, 0, W, H);
-      var sr = rand(42); g.fillStyle = C.g4;
-      for (var i = 0; i < 90; i++) { g.globalAlpha = 0.25 + sr() * 0.6; g.beginPath(); g.arc(sr() * W, sr() * H, 0.8 + sr() * 2, 0, 7); g.fill(); }
-      g.globalAlpha = 1;
+      paintSky(g, W, H);
       // titles
       g.textAlign = 'center'; g.fillStyle = C.g2; g.font = 'italic 700 46px ' + PO; g.fillText('CCD Case Competition 2027', W / 2, 92);
       g.fillStyle = C.g4; g.font = '600 40px ' + TH; g.fillText('บทของฉันในทีมแข่งเคสคือ…', W / 2, 150);
@@ -877,19 +957,8 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
       g.fillStyle = C.g2; g.beginPath(); g.moveTo(dx, dy - 10); g.lineTo(dx + 9, dy); g.lineTo(dx, dy + 10); g.lineTo(dx - 9, dy); g.closePath(); g.fill();
       g.font = '700 28px ' + TH; g.fillText('บทในโรงละคร', ox + pad + 30, oy + pad + 26);
       g.fillStyle = C.g4; g.font = '500 30px ' + TH; wrapThai(g, t.opera, ox + pad, oy + pad + 34 + 14 + 30, ow - pad * 2, 42);
-      // footer, sized to always fit inside the picture
-      // two centred lines with wide margins, so no phone's font can push the handle off the edge
-      g.textAlign = 'center'; g.fillStyle = C.g3; fitFont(g, 'มาดูกันว่าคุณเป็นสายไหน', '500 {s}px ' + TH, 28, W - 240);
-      g.fillText('มาดูกันว่าคุณเป็นสายไหน', W / 2, H - 96);
-      var ig = '@cu.case.discovery', is = 34, gap = 14;
-      fitFont(g, ig, '700 {s}px ' + PO, 36, W - 300);
-      var iw = g.measureText(ig).width, ix = (W - (is + gap + iw)) / 2, iy = H - 70;
-      g.strokeStyle = C.g2; g.lineWidth = 3.2;
-      rrect(g, ix, iy, is, is, 10); g.stroke();
-      g.beginPath(); g.arc(ix + is / 2, iy + is / 2, is * 0.24, 0, 7); g.stroke();
-      g.fillStyle = C.g2; g.beginPath(); g.arc(ix + is * 0.76, iy + is * 0.24, 2.4, 0, 7); g.fill();
-      g.textAlign = 'left'; g.fillText(ig, ix + is + gap, iy + is - 6);
-      return new Promise(function (ok, no) { cv.toBlob(function (b) { b ? ok(b) : no(new Error('blob')); }, 'image/png'); });
+      paintFooter(g, W, H);
+      return toPng(cv);
     });
   }
 
@@ -1021,7 +1090,9 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
     function closeModal() { modal.hidden = true; modal.innerHTML = ''; var b = msg.querySelector('.op-seeticket'); if (b) b.focus({ preventScroll: true }); }
     function openModal(key) {
       modal.innerHTML = modalHTML(key || st.res.key, st.res); modal.hidden = false; modal.scrollTop = 0;
-      var f = modal.querySelector('[data-act="save"]') || modal.querySelector('.op-x'); if (f) f.focus({ preventScroll: true });
+      var f = modal.querySelector('.op-x'); if (f) f.focus({ preventScroll: true });
+      if (st.pics && st.pics.card) { var th = modal.querySelector('.op-thumb-pc img'); if (th) { th.src = URL.createObjectURL(st.pics.card); th.parentNode.classList.add('real'); } }
+      if (st.res && (!key || key === st.res.key)) setTimeout(prepare, 700);   // draw both pictures while the ticket pops in
     }
     function dance() {
       if (reduce) return;
@@ -1040,7 +1111,7 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
 
     function showStart() {
       clearTimers(); closeModal(); pop.hidden = true; swoosh.innerHTML = ''; fall.innerHTML = '';
-      st = { i: 0, answers: new Array(10).fill(null), res: null, blob: null };
+      st = { i: 0, answers: new Array(10).fill(null), res: null, pics: null };
       view('intro'); mode('welcome'); actor.innerHTML = ''; after.innerHTML = ''; panel.innerHTML = ''; msg.innerHTML = '';
       ui.innerHTML = welcomeHTML();
       window.scrollTo(0, 0);
@@ -1073,7 +1144,7 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
       if (st.i < 9) { st.i++; showQ(1); dance(); } else submit();
     }
     function submit() {
-      st.res = analyze(st.answers); st.blob = null; track('result-' + st.res.key);
+      st.res = analyze(st.answers); st.pics = null; track('result-' + st.res.key);
       if (music) music.cue(3.3, 7.75, 11.6);                        // drumroll while the spotlight searches, crash as the curtain opens
       mode('exit');                                                // the act and the dancers leave the stage
       later(function () { mode('search'); panel.innerHTML = ''; msg.innerHTML = loadingHTML(); }, 900); // the curtain closes; a round spotlight searches it
@@ -1094,25 +1165,52 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
       [].forEach.call(panel.querySelectorAll('.op-opt'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === v)); });
       panel.querySelector('[data-act="next"]').disabled = false;
     }
-    function getBlob() { return st.blob ? Promise.resolve(st.blob) : makeImage(st.res).then(function (b) { st.blob = b; return b; }); }
-    function fileName() { return 'ccd2027-' + TYPES[st.res.key].en.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '') + '.png'; }
+    var MAKERS = { ticket: makeTicketImage, card: makeImage };
+    function prepare() {
+      if (st.pics || !st.res) return;
+      var res = st.res, pics = st.pics = { ticket: null, card: null, wait: {} };
+      Object.keys(MAKERS).forEach(function (k) {
+        pics.wait[k] = MAKERS[k](res).then(function (b) {
+          pics[k] = b;
+          if (k === 'card') { var th = modal.querySelector('.op-thumb-pc img'); if (th && st.pics === pics) { th.src = URL.createObjectURL(b); th.parentNode.classList.add('real'); } }
+          return b;
+        });
+      });
+    }
+    function getPic(kind) { prepare(); return st.pics[kind] ? Promise.resolve(st.pics[kind]) : st.pics.wait[kind]; }
+    function fileName(kind) { return 'ccd2027-' + TYPES[st.res.key].en.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '') + (kind === 'ticket' ? '-ticket' : '-postcard') + '.png'; }
+    function showSaved(kind, blob) {
+      var url = URL.createObjectURL(blob), sbox = modal.querySelector('.op-saved');
+      sbox.innerHTML = '<p>กดค้างที่รูปแล้วเลือก "บันทึกรูปภาพ" ได้เลย</p><img src="' + url + '" alt="รูปของคุณ">' +
+        '<a class="op-btn op-btn-primary" href="' + url + '" download="' + fileName(kind) + '">ดาวน์โหลดไฟล์ PNG</a>';
+      sbox.hidden = false; sbox.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+    }
     function save(btn) {
-      var label = btn.textContent; btn.disabled = true; btn.textContent = 'กำลังสร้างรูป…';
-      getBlob().then(function (b) {
-        var url = URL.createObjectURL(b), sbox = modal.querySelector('.op-saved');
-        sbox.innerHTML = '<p>รูปพร้อมแล้ว! บนมือถือ กดค้างที่รูปแล้วเลือก "บันทึกรูปภาพ" ได้เลย</p><img src="' + url + '" alt="รูปตั๋วของคุณ สำหรับลงสตอรี่">' +
-          '<a class="op-btn op-btn-primary" href="' + url + '" download="' + fileName() + '">ดาวน์โหลดไฟล์ PNG</a>';
-        sbox.hidden = false; sbox.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
-        btn.textContent = label; btn.disabled = false;
-      }).catch(function () { btn.textContent = label; btn.disabled = false; say('สร้างรูปไม่สำเร็จ ลองแคปหน้าจอแทนนะ'); });
+      var kind = btn.dataset.kind || 'card', blob = st.pics && st.pics[kind];
+      var go = btn.querySelector('.op-savepick-go');
+      if (!blob) {                                     // not drawn yet: draw it, then ask for one more tap
+        go.textContent = 'กำลังทำรูป…'; btn.disabled = true;
+        getPic(kind).then(function () { go.textContent = 'บันทึก'; btn.disabled = false; say('รูปพร้อมแล้ว กดอีกครั้งเพื่อบันทึก'); })
+          .catch(function () { go.textContent = 'บันทึก'; btn.disabled = false; say('ทำรูปไม่สำเร็จ ลองแคปหน้าจอแทนนะ'); });
+        return;
+      }
+      var file = new File([blob], fileName(kind), { type: 'image/png' });
+      var touch = window.matchMedia && matchMedia('(pointer:coarse)').matches;
+      if (touch && navigator.canShare && navigator.canShare({ files: [file] })) {
+        // phones: the share sheet's "Save Image" puts it straight into Photos
+        navigator.share({ files: [file] }).catch(function (e) { if (!e || e.name !== 'AbortError') showSaved(kind, blob); });
+        return;
+      }
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName(kind);
+      document.body.appendChild(a); a.click(); a.remove();
+      if (touch) showSaved(kind, blob); else say('ดาวน์โหลดรูปแล้ว');
     }
     function share() {
       var t = TYPES[st.res.key], text = 'ในทีมแข่งเคส ฉันคือ ' + t.en + ' (' + t.th + ') มาดูกันว่าคุณเป็นสายไหน! #CCD2027 @cu.case.discovery';
-      getBlob().then(function (b) {
-        var file = new File([b], fileName(), { type: 'image/png' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file], title: 'CCD 2027', text: text });
-        return navigator.share({ title: 'CCD 2027', text: text, url: location.href });
-      }).catch(function (e) { if (!e || e.name !== 'AbortError') say('แชร์ไม่สำเร็จ ลองกด "บันทึกเป็นรูป PNG" แล้วแชร์จากอัลบั้มแทนนะ'); });
+      var blob = st.pics && st.pics.card;
+      var file = blob && new File([blob], fileName('card'), { type: 'image/png' });
+      var go = file && navigator.canShare && navigator.canShare({ files: [file] }) ? navigator.share({ files: [file], title: 'CCD 2027', text: text }) : navigator.share({ title: 'CCD 2027', text: text, url: location.href });
+      go.catch(function (e) { if (!e || e.name !== 'AbortError') say('แชร์ไม่สำเร็จ ลองบันทึกรูปแล้วแชร์จากอัลบั้มแทนนะ'); });
     }
     function copy() {
       try { navigator.clipboard.writeText(location.href).then(function () { say('คัดลอกลิงก์แล้ว'); }, function () { say('คัดลอกไม่สำเร็จ ลองคัดลอกจากแถบที่อยู่แทนนะ'); }); }
@@ -1147,7 +1245,7 @@ html,body{margin:0}body{background:var(--midnight);color:var(--cream)}
       else if (a === 'peek') openModal(b.dataset.k);
       else if (a === 'cast') { var c = root.querySelector('#op-cast'); if (c) c.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
       else if (a === 'close') closeModal();
-      else if (a === 'save') { save(b); track('save-image'); }
+      else if (a === 'save') { save(b); track('save-' + (b.dataset.kind === 'ticket' ? 'ticket' : 'postcard')); }
       else if (a === 'share') { share(); track('share'); }
       else if (a === 'music') {
         if (!music) { say('เบราว์เซอร์นี้เล่นเพลงไม่ได้'); return; }
