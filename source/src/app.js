@@ -164,6 +164,7 @@
   function saveBarHTML(key) {
     var touch = window.matchMedia && matchMedia('(pointer:coarse)').matches;
     return '<div class="op-savebar" role="group" aria-label="บันทึกรูป">' +
+      '<button type="button" class="op-savebar-x" data-act="savebar-close" aria-label="ปิดหน้าต่างบันทึกรูป"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button>' +
       '<p class="op-savebar-t">เก็บรูปไว้ได้ 2 แบบ <span>เลือกแบบที่ชอบ</span></p>' +
       '<div class="op-savebar-row">' +
       '<button type="button" class="op-savepick" data-act="save" data-kind="ticket"><span class="op-thumb op-thumb-tk"><img src="' + ART.tickets[key] + '" alt=""></span>' +
@@ -179,6 +180,7 @@
       '<button type="button" class="op-x" data-act="close" aria-label="ปิด">×</button>' +
       '<p class="op-kicker">' + (mine ? 'ตั๋วของคุณมาแล้ว!' : 'ตั๋วของ ' + TYPES[key].en) + '</p>' + ticketHTML(key, res) +
       (mine ? '<div class="op-actions">' +
+        '<button type="button" class="op-btn op-btn-primary op-savebar-open" data-act="savebar-open" hidden>บันทึกรูป</button>' +
         (navigator.share ? '<button type="button" class="op-btn op-btn-light" data-act="share">แชร์</button>' : '<button type="button" class="op-btn op-btn-light" data-act="copy">คัดลอกลิงก์</button>') +
         '<a class="op-btn op-btn-gold" href="' + IG + '" target="_blank" rel="noopener">' + IG_ICON + ' @cu.case.discovery</a>' +
         '<button type="button" class="op-btn op-btn-replay" data-act="restart">' + REPLAY_ICON + ' เล่นอีกครั้ง</button></div>' +
@@ -633,6 +635,12 @@
         if (!music) { say('เบราว์เซอร์นี้เล่นเพลงไม่ได้'); return; }
         var playing = music.toggle(); musicBtn(playing);
         try { localStorage.setItem('ccd-music', playing ? 'on' : 'off'); } catch (err) {}
+      }
+      else if (a === 'savebar-close' || a === 'savebar-open') {
+        var bar = modal.querySelector('.op-savebar'), reopen = modal.querySelector('.op-savebar-open'), shut = a === 'savebar-close';
+        if (bar) bar.hidden = shut; if (reopen) reopen.hidden = !shut;
+        if (!shut && bar) { bar.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); var first = bar.querySelector('.op-savepick'); if (first) first.focus({ preventScroll: true }); }
+        else if (reopen) reopen.focus({ preventScroll: true });
       }
       else if (a === 'copy') copy();
       else if (a === 'restart') showStart();

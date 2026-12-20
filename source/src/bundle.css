@@ -258,6 +258,10 @@
 .op-saved{margin-top:16px;text-align:center}
 /* the save bar: pinned to the bottom of the ticket pop-up, offering the ticket or the postcard */
 .op-savebar{position:sticky;bottom:8px;z-index:3;margin:20px auto 0;max-width:780px;padding:16px 18px 18px;border-radius:22px;background:linear-gradient(180deg,#B0122F,#7A0A1E);box-shadow:inset 0 0 0 2px var(--gold),0 -10px 30px rgba(10,8,30,.55),0 12px 30px rgba(0,0,0,.45);animation:op-saveup .7s cubic-bezier(.2,1.3,.4,1) 1s both}
+.op-savebar[hidden]{display:none}
+.op-savebar-x{position:absolute;top:-14px;right:-10px;width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;font:inherit;font-size:24px;line-height:1;font-weight:700;color:var(--wine);background:var(--cream);box-shadow:inset 0 0 0 2px var(--gold),0 4px 10px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.op-savebar-x:hover{transform:scale(1.08) rotate(90deg)}
+.op-savebar-open[hidden]{display:none}
 .op-savebar-t{margin:0 0 12px;text-align:center;font-weight:700;font-size:clamp(20px,2.4vw,24px);color:#FFD866}
 .op-savebar-t span{display:inline-block;margin-left:8px;font-weight:500;font-size:15px;color:#FBE3D0}
 .op-savebar-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
