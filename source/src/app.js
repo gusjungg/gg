@@ -1,4 +1,4 @@
-/* โรงละคร เคสคอมพ์ — CCD 2027 member quiz, built on CCD's own artwork: the host opens the night on the little stage,
+/* โรงละคร case competition — CCD 2027 member quiz, built on CCD's own artwork: the host opens the night on the little stage,
    the grand curtain opens on the ballerina and the pianist, ten acts play out beneath the stage, a round spotlight
    searches the closed curtain, and your member steps into the light with their own ticket. */
 (function () {
@@ -62,7 +62,7 @@
       '<p class="tk-label">บทในโรงละคร</p><p class="tk-text">' + t.opera + '</p>' +
       '<blockquote class="tk-quote">“' + t.quote + '”</blockquote>' +
       '<ul class="tk-list">' + t.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' +
-      '<p class="tk-label">สกิลเด่นบนเวทีเคส</p>' +
+      '<p class="tk-label">สกิลเด่นบนเวที case competition</p>' +
       '<div class="tk-chips">' + t.skills.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div>' +
       '<p class="tk-note"><b>ระวัง</b> ' + t.caution + '</p>' +
       '<p class="tk-note"><b>คู่หูที่เข้ากันที่สุด</b> ' + mate.th + ' (' + mate.en + ')</p></div></article>';
@@ -83,8 +83,8 @@
   function promoHTML() {
     return '<section class="op-promo">' + dustHTML(14, 7) +
       '<div class="op-promo-body"><p class="op-eyebrow">Chulalongkorn Case Discovery 2027</p>' +
-      '<h3>อยากรู้จักโลกของเคสคอมพ์ให้มากกว่านี้?</h3>' +
-      '<p>มาร่วมเปิดม่านไปกับ CCD 2027 เวทีที่ทุกบทบาทได้ลองเล่นจริง ตั้งแต่ Situation Analysis จนถึงการพิทช์ต่อหน้ากรรมการ</p>' +
+      '<h3>อยากรู้จักโลกของ case competition ให้มากกว่านี้?</h3>' +
+      '<p>มาร่วมเปิดม่านไปกับ CCD 2027 เวทีที่ทุกบทบาทได้ลองเล่นจริง ตั้งแต่ Situation Analysis จนถึงการ pitch ต่อหน้ากรรมการ</p>' +
       '<a class="op-btn op-btn-gold op-glow" href="' + IG + '" target="_blank" rel="noopener">' + IG_ICON + ' ติดตาม @cu.case.discovery</a></div></section>';
   }
 
@@ -126,7 +126,7 @@
     return '<div class="op-intro-text">' +
       '<p class="op-w-kicker">ยินดีต้อนรับสู่</p>' +
       '<h1 class="op-w-title">CCD Case Competition <em>2027</em></h1>' +
-      '<p class="op-w-sub">คืนนี้ม่านกำลังจะเปิด มาดูกันว่าในทีมแข่งเคส <span class="op-nw">คุณคือสมาชิกแบบไหน?</span></p>' +
+      '<p class="op-w-sub">คืนนี้ม่านกำลังจะเปิด มาดูกันว่าในทีม case competition <span class="op-nw">คุณคือสมาชิกแบบไหน?</span></p>' +
       '<button type="button" class="op-btn op-btn-primary op-cta" data-act="start">เปิดม่าน · เริ่มการแสดง</button>' +
       '</div>';
   }
@@ -275,7 +275,7 @@
       glow.addColorStop(0, 'rgba(255,214,140,.38)'); glow.addColorStop(1, 'rgba(255,214,140,0)');
       g.fillStyle = glow; g.fillRect(0, 0, W, H);
       g.textAlign = 'center'; g.fillStyle = C.g2; g.font = 'italic 700 50px ' + PO; g.fillText('CCD Case Competition 2027', W / 2, 118);
-      g.fillStyle = C.g4; g.font = '600 40px ' + TH; g.fillText('ตั๋วของฉันในทีมแข่งเคส', W / 2, 180);
+      g.fillStyle = C.g4; g.font = '600 40px ' + TH; g.fillText('ตั๋วของฉันในทีม case competition', W / 2, 180);
       var tH = 1360, tW = tH * im[0].width / im[0].height;
       g.save(); g.translate(W / 2, 1000); g.rotate(-2.5 * Math.PI / 180);
       g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 50; g.shadowOffsetY = 20;
@@ -299,7 +299,7 @@
       paintSky(g, W, H);
       // titles
       g.textAlign = 'center'; g.fillStyle = C.g2; g.font = 'italic 700 46px ' + PO; g.fillText('CCD Case Competition 2027', W / 2, 92);
-      g.fillStyle = C.g4; g.font = '600 40px ' + TH; g.fillText('บทของฉันในทีมแข่งเคสคือ…', W / 2, 150);
+      g.fillStyle = C.g4; g.font = '600 40px ' + TH; g.fillText('บทของฉันในทีม case competition คือ…', W / 2, 150);
       // the stage, cropped around the pool of light, with the member in it
       var cx0 = 286, cw0 = 1100, k = W / cw0, top = 176, srcH = 826, sh = srcH * k;   // trim the back rows of seats to make room for the text
       g.save(); rrect(g, 0, top, W, sh, 0); g.clip();
@@ -590,7 +590,7 @@
       if (touch) showSaved(kind, blob); else say('ดาวน์โหลดรูปแล้ว');
     }
     function share() {
-      var t = TYPES[st.res.key], text = 'ในทีมแข่งเคส ฉันคือ ' + t.en + ' (' + t.th + ') มาดูกันว่าคุณเป็นสายไหน! #CCD2027 @cu.case.discovery';
+      var t = TYPES[st.res.key], text = 'ในทีม case competition ฉันคือ ' + t.en + ' (' + t.th + ') มาดูกันว่าคุณเป็นสายไหน! #CCD2027 @cu.case.discovery';
       var blob = st.pics && st.pics.card;
       var file = blob && new File([blob], fileName('card'), { type: 'image/png' });
       var go = file && navigator.canShare && navigator.canShare({ files: [file] }) ? navigator.share({ files: [file], title: 'CCD 2027', text: text }) : navigator.share({ title: 'CCD 2027', text: text, url: location.href });

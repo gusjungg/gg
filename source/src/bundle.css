@@ -1,4 +1,4 @@
-/* โรงละคร เคสคอมพ์ — CCD CI: 70% navy, 20% crimson, 10% gold. Poppins + Sukhumvit Set. Reads tokens.css.
+/* โรงละคร case competition — CCD CI: 70% navy, 20% crimson, 10% gold. Poppins + Sukhumvit Set. Reads tokens.css.
    One screen while you play: the stage on top, the act beneath it, nothing to scroll. */
 .op{--ff:var(--font-head, Poppins, "Sukhumvit Set", "Noto Sans Thai", sans-serif);--top:54px;
   position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;
