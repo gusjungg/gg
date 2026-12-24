@@ -23,22 +23,22 @@ body=f'<div id="quiz"><p style="padding:24px;font:16px sans-serif;color:#F8E5C2;
 import urllib.parse
 SITE='https://whoruinccdcasecomp.netlify.app/'  # change this if the site moves; link previews need the full address
 ICON='data:image/svg+xml,'+urllib.parse.quote(open(R+'art/meta/icon.svg').read().strip())
-desc='ตอบ 10 องก์ แล้วดูว่าในทีม case competition คุณคือ The Strategist, The Situation Analyst, The Financial Planner หรือ The Researcher — CCD 2027'
+desc='ตอบ 10 องก์ แล้วดูว่าในทีม Case Competition คุณคือ The Strategist, The Situation Analyst, The Financial Planner หรือ The Researcher — CCD 2027'
 open(OUT+'index.html','w').write(f'''<!doctype html>
 <html lang="th">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>คุณคือใครบนเวที case competition? · CCD 2027</title>
+<title>คุณคือใครบนเวที Case Competition? · CCD 2027</title>
 <meta name="description" content="{desc}">
-<meta property="og:title" content="คุณคือใครบนเวที case competition? · CCD 2027">
+<meta property="og:title" content="คุณคือใครบนเวที Case Competition? · CCD 2027">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{SITE}">
 <meta property="og:image" content="{SITE}og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="เวทีโรงละคร CCD 2027 กับคำถาม คุณคือใครบนเวที case competition?">
+<meta property="og:image:alt" content="เวทีโรงละคร CCD 2027 กับคำถาม คุณคือใครบนเวที Case Competition?">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{SITE}og.jpg">
 <meta name="theme-color" content="#151249">
